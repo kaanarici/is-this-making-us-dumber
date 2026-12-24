@@ -9,20 +9,52 @@ function toggle(id,fn){
  const buttons=list('#'+id+' button')
  buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));fn(i)})
 }
+const editions=[
+ ['The Atlantic','https://www.theatlantic.com/magazine/archive/2008/07/is-google-making-us-stupid/306868/','Nicholas Carr was struggling to finish long articles.'],
+ ['TIME','https://time.com/9207/social-media-is-making-you-stupid/','This ran eight years before ChatGPT.'],
+ ['The Guardian','https://www.theguardian.com/books/2023/jun/19/the-big-idea-will-ai-make-us-stupid','Simon Winchester made a case for letting machines take over some of the work.']
+]
+let issue=1, touchOrigin=null
+const papers=list('#papers .press')
 toggle('guess',i=>{
  list(".secret").forEach(s=>s.textContent="2014")
  $('#blank').textContent='Social Media';$('#blank').className='shown';$('#date').textContent='21 Feb 2014'
- $('#answer').textContent=(i?'You had it. ':'It was social media. ')+'This ran in 2014, eight years before ChatGPT.'
+ $('#answer').textContent=(i?'You had it. ':'Social media. ')+editions[1][2]
  $('#guess').remove()
+ $('#editions').hidden=false
+ $('#editions button[aria-pressed=true]').focus({preventScroll:true})
 })
+toggle('editions',i=>{
+ if(issue===i)return
+ const dir=issue<i?1:-1
+ papers[issue].hidden=true
+ issue=i
+ const paper=papers[i]
+ paper.hidden=false
+ const [outlet,url,caption]=editions[i]
+ $('#answer').textContent=caption
+ $('#paperlink a').href=url
+ $('#paperlink a').textContent='Read in '+outlet+' ↗'
+ animate(paper,[{opacity:.2,transform:'translateX('+dir*8+'%) rotate('+dir*1.3+'deg)'},{opacity:1,transform:'none'}],520)
+ animate(paper.querySelector('.print'),[{transform:'translateX('+dir*7+'%)',opacity:0},{opacity:1,transform:'none'}],720)
+})
+$('#papers').addEventListener('touchstart',e=>{touchOrigin=e.touches.length===1?e.touches[0]:null},{passive:true})
+$('#papers').addEventListener('touchend',e=>{
+ if(!touchOrigin||$('#editions').hidden)return
+ const dx=e.changedTouches[0].clientX-touchOrigin.clientX,dy=e.changedTouches[0].clientY-touchOrigin.clientY
+ if(Math.abs(dx)>Math.max(35,Math.abs(dy)*1.8))list('#editions button')[issue-Math.sign(dx)]?.click()
+ touchOrigin=null
+},{passive:true})
+let examined=false
 $('#focus').onclick=e=>{
  const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true'
+ examined=true
  b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'− See the room':'＋ Look closer'
 }
 toggle('memory',i=>{
  const v=i?[74,67,45]:[44,38,46]
  list('#results b').forEach((b,k)=>{b.textContent=v[k]+'%';list('.rail i')[k].style.width=b.textContent})
- $('#results p').textContent=i?'Location recall fell from 74% to 45% when students zoomed in.':'Zooming preserved detail. The small difference between 44% and 46% wasn’t statistically significant.'
+ $('#results p').textContent=i?'Location recall fell from 74% to 45% when students zoomed in.':'The difference between looking and zooming, 44% versus 46%, wasn’t statistically significant.'
 })
 const dialog=$('dialog'),canvas=$('.canvas'),photo=$('.canvas img')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -173,6 +205,7 @@ function read(){
  const i=scrollY<starts[0]-60?-1:starts.reduce((a,v,j)=>v<=y+60?j:a,0)
  const progress=(y-starts[0])/(bottom-starts[0])
  const views=exhibits.map(el=>{
+  if(!el.offsetHeight)return 0
   const rect=el.getBoundingClientRect()
   // Fraction of the entrance travelled, independent of the element's own scale.
   const top=rect.top+(rect.height-el.offsetHeight)/2
@@ -200,7 +233,7 @@ function read(){
  })
  exhibits.forEach((el,k)=>{
   const v=views[k]
-  const scale=(.928+.072*v*(2-v)).toFixed(4)
+  const scale=(.952+.048*v*(2-v)).toFixed(4)
   if(el.style.getPropertyValue('--growth')!==scale)el.style.setProperty('--growth',scale)
   if(v>.16&&!el.classList.contains('entered')){
    el.classList.add('entered')
@@ -271,6 +304,7 @@ for(const image of list('main img')){
  if(image.complete)image.naturalWidth?loaded():failed()
 }
 const findings=[["809627","2009-09-07","Social","claim","809627","dumber"],["7197753","2014-02-07","Social","question","7197753","stupid"],["10875191","2016-01-10","Social","claim","10875191","dumber"],["16130072","2018-01-12","Social","claim","16130072","dumber"],["16131090","2018-01-12","Social","question","16130072","dumber"],["31060917","2022-04-17","Social","claim","31060917","stupid"],["35409144","2023-04-02","AI","claim","35409144","dumber"],["35615753","2023-04-18","AI","claim","35615753","dumb"],["37113918","2023-08-13","AI","question","37113918","dumb"],["38768755","2023-12-26","Social","question","38768755","stupid"],["38832661","2024-01-01","Social","question","38768755","stupid"],["40678990","2024-06-14","AI","claim","40678990","dumb"],["40747673","2024-06-21","AI","question","40747673","dumber"],["43010372","2025-02-11","AI","question","43010372","dumb"],["43126777","2025-02-21","AI","question","43126777","dumber"],["43381215","2025-03-16","AI","claim","43381215","dumb"],["43577080","2025-04-04","AI","claim","43577080","stupid"],["43821242","2025-04-28","AI","question","43821242","dumber"],["43828388","2025-04-29","AI","claim","43828388","dumber"],["43850804","2025-04-30","AI","question","43850804","dumber"],["43990012","2025-05-14","AI","claim","43990012","dumber"],["44059086","2025-05-22","AI","question","43126777","dumber"],["44105013","2025-05-27","AI","claim","44105013","stupid"],["44248076","2025-06-11","AI","denial","44248076","dumber"],["44274525","2025-06-14","AI","claim","44274525","dumb"],["44323314","2025-06-19","AI","claim","44323314","dumber"],["44373853","2025-06-25","AI","question","44373853","stupid"],["44405350","2025-06-28","AI","question","44405350","dumber"],["44534249","2025-07-11","AI","denial","44534249","stupider"],["44570491","2025-07-15","AI","claim","44570491","dumber"],["44593381","2025-07-17","AI","question","44593381","stupid"],["44601784","2025-07-18","AI","question","44593381","stupid"],["44665651","2025-07-24","AI","claim","44665651","dumb"],["44701545","2025-07-27","AI","question","44701545","stupid"],["44821205","2025-08-07","AI","question","44593381","stupid"],["44858641","2025-08-10","AI","claim","44858641","stupid"],["44976815","2025-08-21","AI","claim","44976815","dumber"],["45265443","2025-09-16","AI","prevention","45265443","stupid"],["45270787","2025-09-17","AI","prevention","45265443","stupid"],["45286194","2025-09-18","AI","prevention","45265443","stupid"],["45422044","2025-09-30","AI","question","45422044","dumber"],["45567617","2025-10-13","AI","prevention","45265443","stupid"],["45679307","2025-10-23","AI","claim","45679307","dumb"],["45867558","2025-11-09","AI","question","45867558","dumber"],["45942793","2025-11-16","AI","claim","45867558","dumber"],["46338803","2025-12-20","AI","claim","46338803","stupid"]]
+const comments={"809627":0,"7197753":0,"10875191":118,"16130072":0,"16131090":107,"31060917":2,"35409144":1,"35615753":2,"37113918":2,"38768755":8,"38832661":0,"40678990":77,"40747673":16,"43010372":0,"43126777":3,"43381215":212,"43577080":4,"43821242":0,"43828388":0,"43850804":3,"43990012":80,"44059086":0,"44105013":2,"44248076":0,"44274525":1,"44323314":3,"44373853":0,"44405350":0,"44534249":0,"44570491":4,"44593381":2,"44601784":3,"44665651":10,"44701545":1,"44821205":3,"44858641":157,"44976815":89,"45265443":0,"45270787":0,"45286194":0,"45422044":3,"45567617":0,"45679307":14,"45867558":0,"45942793":0,"46338803":92}
 const rule=$('#rule')
 function count(){
  const mode=rule.selectedIndex
@@ -303,7 +337,7 @@ function count(){
  selected.slice().reverse().forEach(([id,date,topic,stance,group,word])=>{
   const a=document.createElement('a')
   a.href='https://news.ycombinator.com/item?id='+id
-  a.innerHTML='<time>'+date+'</time> <span>'+(topic==='Social'?'Social media':topic)+' · '+word+'<br>'+stance+(id===group?'':' · repeat link')+'</span><b aria-hidden="true">↗</b>'
+  a.innerHTML='<time>'+date+'</time> <span>'+(topic==='Social'?'Social media':topic)+' · '+word+'<br>'+comments[id]+' replies · '+stance+(id===group?'':' · repeat link')+'</span><b aria-hidden="true">↗</b>'
   reg.append(a)
  })
 }
@@ -353,3 +387,70 @@ function drawPaper(){
 toggle('gridlist',i=>{family=i;drawPaper()})
 $('#gtopic').onchange=$('#named').onchange=drawPaper
 drawPaper()
+
+const denominators={"Social media":[10964,2072,2542],"AI":[4295,346,2907],"Instagram":[2153,522,460]}
+// Each numerator is filtered from the same dated cards behind the pink matrix.
+let period=2
+const periods=[[2010,2025],[2020,2022],[2023,2025]]
+const barNames=['Social media','AI','Instagram']
+const bars=$('#bars')
+for(const name of barNames){
+ const row=document.createElement('div')
+ row.innerHTML='<div><b>'+name+'</b><span></span><strong></strong></div><div class="ruler"><i></i></div>'
+ bars.append(row)
+}
+function rateChart(){
+ const omit=$('#omit').checked
+ const links=$('#rateList')
+ links.replaceChildren()
+ barNames.forEach((topic,i)=>{
+  const n=denominators[topic][period]
+  const [start,end]=periods[period]
+  const hits=archives[topic][0][1].filter(row=>{
+   const year=Number(row[5].slice(0,4))
+   return row[2]&&year>=start&&year<=end&&!(omit&&/brain.?rot|rotting our brains/i.test(row[2]))
+  })
+  const rate=1000*hits.length/n
+  const bar=bars.children[i]
+  bar.querySelector('strong').textContent=rate?rate.toFixed(2):'0'
+  bar.querySelector('span').textContent=hits.length+' of '+n.toLocaleString('en-US')
+  bar.querySelector('i').style.width=(rate/4*100)+'%'
+  for(const row of hits.slice().reverse()){
+   const link=document.createElement('a')
+   link.href='https://www.theguardian.com/'+row[1]
+   link.textContent=row[5].slice(0,4)+' · '+topic+' · '+row[2]+' ↗'
+   links.append(link)
+  }
+ })
+ $('#rateNote').textContent=[
+  ['Across all sixteen years, the AI and social media rates are close.','Without those phrases, the one remaining Instagram hit is the peony column.'],
+  ['Only one AI title matched. It carries the whole rate.','The Love Island headline drops out of two sections at once.'],
+  ['Six of the ten social media hits and one of the five AI hits use a form of “brain rot.”','Four hits apiece. The social media section has fewer titles, so its rate is still a little higher.']
+ ][period][Number(omit)]
+}
+toggle('period',i=>{period=i;rateChart()})
+$('#omit').onchange=rateChart
+rateChart()
+
+// The visitor can return to the room without sending or retaining any answers.
+function recall(choice){
+ const reveal=$('#reveal')
+ const src=$('#focus img')
+ const frame=document.createElement('div')
+ frame.className='proof'
+ const copy=src.cloneNode()
+ copy.alt='The black frame is just to the right of the nearest statue.'
+ frame.append(copy)
+ const note=document.createElement('p')
+ note.textContent=(choice==='Black'?'You remembered. The frame was black. ':'It was black. ')+(examined?'You used the close-up on the way in.':'It’s just behind the shoulder of the first statue.')
+ reveal.replaceChildren(note,frame)
+ const back=document.createElement('a')
+ back.href='#focus';back.textContent='Return to the room ↑'
+ reveal.append(back)
+ $('#pass').hidden=true
+ list('#colors button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(b.textContent===choice))})
+ reveal.tabIndex=-1
+ reveal.focus({preventScroll:true})
+ animate(frame,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],520)
+}
+list('#colors button,#pass').forEach(button=>button.onclick=()=>recall(button.textContent))
