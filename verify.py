@@ -41,8 +41,8 @@ assert sum(bool(r['topic']) for r in posts) == 286
 included = [[r[k] for k in ('id','date','topic','stance','link_group','word')]
             for r in posts if r['stance'] not in ('out of scope','excluded')]
 assert data('findings') == included
-for rule, expected in [(lambda r:True,[37,8,0]),(lambda r:r[3]=='claim',[17,4,0]),
-                       (lambda r:r[0]==r[4],[30,6,0]),(lambda r:'dumber' in r[5],[16,4,0])]:
+for rule, expected in [(lambda r:True,[38,8,0]),(lambda r:r[3]=='claim',[17,4,0]),
+                       (lambda r:r[0]==r[4],[31,6,0]),(lambda r:'dumber' in r[5],[16,4,0])]:
     assert [sum(rule(r) and r[2]==t for r in included) for t in ('AI','Social','Instagram')] == expected
 
 cards = rows('guardian-ledger.csv')

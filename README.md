@@ -16,7 +16,7 @@ In this sample, the literal accusation caught on among Hacker News submitters in
 
 | Archive | Material examined | What a match means |
 | --- | --- | --- |
-| [Hacker News](research/submissions.csv) | 3,588 submitted titles with one of four words, 2009–25 | 286 also named a technology on the list. Reading those titles for direction left 37 about AI, 8 about social networks and 0 specific to Instagram. |
+| [Hacker News](research/submissions.csv) | 3,588 submitted titles with one of four words, 2009–25 | 286 also named a technology on the list. Reading those titles for direction left 38 about AI, 8 about social networks and 0 specific to Instagram. |
 | [The Guardian](research/guardian-ledger.csv) | 16,213 distinct URLs in three overlapping topic archives, 2010–25 | The thinking list matched 15 of 10,964 social media headlines, 2 of 2,153 Instagram headlines and 7 of 4,295 AI headlines. |
 | [The Atlantic and Business Insider](research/addresses/methods.md) | 847,048 distinct URLs from 384 monthly sitemaps, 2010–25 | 44 paths contained the word “dumber.” Of those, four also named AI or a model. None of the four blamed AI for making people dumber. |
 

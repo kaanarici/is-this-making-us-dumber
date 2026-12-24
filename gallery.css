@@ -271,3 +271,28 @@ main img:not(.loaded){background:var(--preview) center/contain no-repeat}
 @media(prefers-reduced-motion:no-preference){
  .line i:after{transition:transform .26s cubic-bezier(.22,.65,.28,1)}
 }
+/* Let the image grow past the page width inside the scrollable viewer. */
+.canvas{min-height:0;min-width:0;scrollbar-gutter:stable both-edges;background:var(--tint)}
+.canvas img{max-width:none;max-height:none;flex:0 0 auto;cursor:zoom-in;user-select:none;-webkit-user-drag:none;touch-action:pan-x pan-y pinch-zoom}
+.canvas img.closeup{cursor:grab}
+.canvas img.closeup:active{cursor:grabbing}
+.toolbar #fit{font-size:.96rem;font-variant-numeric:tabular-nums;font-weight:550;min-width:3.8rem}
+.toolbar{padding:.25rem 0}.toolbar button{border-radius:2px}
+.toolbar button:hover{background:var(--tint)}.toolbar button:disabled{opacity:.4}
+.credit{line-height:1.45;margin:.8rem auto 0;max-height:24dvh;overflow:auto;padding:0 0 .5rem}
+.credit .reading{display:block;color:var(--ink);font-size:1rem;margin-bottom:.4rem;max-width:37rem}
+@media(max-width:63.99rem){
+ dialog{padding-inline:0}.credit,.toolbar{padding-inline:1rem}
+ .canvas{scrollbar-gutter:auto}
+ .readerNav #jump{display:flex;align-items:center;gap:.4rem;padding-left:4vw;font-size:.92rem;min-height:46px;font-weight:590}
+ .readerNav #jump svg{width:16px}
+ .readerNav>span{font-size:.96rem}
+ #drawer{position:absolute;inset:100% 0 auto;background:var(--sheet);max-height:calc(94dvh - 46px - env(safe-area-inset-top));overflow:auto;box-shadow:0 18px 32px #0002;border-bottom:1px solid var(--rule);padding:.65rem 1.2rem 1rem}
+ #drawer a{border-bottom:1px solid var(--rule);display:flex;gap:.5rem;align-items:center;min-height:48px;text-decoration:none;font-size:1.12rem;font-stretch:90%;font-weight:520}
+ #drawer a span{margin-left:auto;font-size:.9rem;font-weight:430}
+ #drawer a[aria-current]{font-weight:735}
+ #drawer a[aria-current]::before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor}
+ #drawer a:last-child{font-size:.96rem;border:0}
+ .line{height:3px;gap:2px}.line i{background:color-mix(in srgb,var(--sheet-ink) 19%,var(--sheet))}
+}
+@media(min-width:64rem){#drawer{display:none}}

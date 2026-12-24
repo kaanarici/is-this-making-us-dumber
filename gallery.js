@@ -30,33 +30,69 @@ const ease='cubic-bezier(.22,.72,.24,1)'
 function animate(el,frames,duration=420){
  if(!reduced.matches)return el.animate(frames,{duration,easing:ease})
 }
-let zoom=1, zoomMotion, opener
+let zoom=1, zoomMotion, opener, ratio=1, firstFocus
 function fromRect(r,t){
  return 'translate('+(r.x+r.width/2-t.x-t.width/2)+'px,'+(r.y+r.height/2-t.y-t.height/2)+'px) scale('+Math.min(r.width/t.width,r.height/t.height)+')'
 }
-function size(f,opening=false){
+// Size the page itself, so zooming never creates empty space inside a fixed-width box.
+function size(f,opening=false,pivot=null,instant=false){
  const before=opening?opener.getBoundingClientRect():photo.getBoundingClientRect()
  zoomMotion?.cancel()
+ const view=canvas.getBoundingClientRect()
+ const cx=pivot?.x??view.left+canvas.clientWidth/2
+ const cy=pivot?.y??view.top+canvas.clientHeight/2
+ const x=opening?(firstFocus?.[0]??.5):(cx-before.left)/before.width
+ const y=opening?(firstFocus?.[1]??.5):(cy-before.top)/before.height
  zoom=Math.max(1,Math.min(5,f))
- photo.style.width=zoom*100+'%';photo.style.height=zoom*100+'%'
- canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;canvas.scrollTop=(canvas.scrollHeight-canvas.clientHeight)/2
+ const width=Math.min(canvas.clientWidth,canvas.clientHeight*ratio)*zoom
+ photo.style.width=width+'px'
+ photo.style.height=width/ratio+'px'
+ photo.classList.toggle('closeup',zoom>1)
+ canvas.scrollLeft=x*width-(cx-view.left)
+ canvas.scrollTop=y*width/ratio-(cy-view.top)
  const after=photo.getBoundingClientRect()
- zoomMotion=animate(photo,[{transform:fromRect(before,after)},{transform:'none'}],opening?500:380)
- $('#minus').disabled=zoom===1;$('#plus').disabled=zoom===5
+ if(!instant)zoomMotion=animate(photo,[{transform:fromRect(before,after)},{transform:'none'}],opening?380:310)
+ $('#fit').textContent=Math.round(100*zoom)+'%'
+ $('#minus').disabled=zoom<=1;$('#plus').disabled=zoom>=5
 }
-$('#minus').onclick=()=>size(zoom-1);$('#plus').onclick=()=>size(zoom+1)
+$('#fit').onclick=()=>size(1)
+$('#minus').onclick=()=>size(Math.ceil(zoom)-1)
+$('#plus').onclick=()=>size(Math.floor(zoom)+1)
 function dismiss(){
  if(dialog.classList.contains('closing'))return
  if(reduced.matches){dialog.close();return}
  dialog.classList.add('closing')
- const end=fromRect(opener.getBoundingClientRect(),photo.getBoundingClientRect())
  zoomMotion?.cancel()
- animate(photo,[{transform:'none'},{transform:end}],290)
- const fade=animate(dialog,[{opacity:1},{opacity:0}],290)
+ const end=fromRect(opener.getBoundingClientRect(),photo.getBoundingClientRect())
+ animate(photo,[{transform:'none'},{transform:end}],240)
+ const fade=animate(dialog,[{opacity:1},{opacity:0}],240)
  fade.finished.finally(()=>{dialog.close();dialog.classList.remove('closing')})
 }
 dialog.oncancel=e=>{e.preventDefault();dismiss()}
-$('#close').onclick=dismiss;photo.onclick=()=>size(zoom===1?2:1)
+$('#close').onclick=dismiss
+let drag=null, moved=false
+photo.addEventListener('pointerdown',e=>{
+ moved=false
+ if(e.pointerType==='mouse'&&zoom>1){
+  drag=[e.clientX,e.clientY,canvas.scrollLeft,canvas.scrollTop]
+  photo.setPointerCapture(e.pointerId)
+ }
+})
+photo.addEventListener('pointermove',e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(Math.abs(dx)+Math.abs(dy)>4)moved=true
+ if(moved){canvas.scrollLeft=drag[2]-dx;canvas.scrollTop=drag[3]-dy}
+})
+photo.onlostpointercapture=()=>{drag=null}
+photo.onclick=e=>{if(!moved)size(zoom>1?1:2.5,false,{x:e.clientX,y:e.clientY})}
+dialog.addEventListener('keydown',e=>{
+ if(['+','=','-','0'].includes(e.key)){
+  e.preventDefault()
+  size(e.key==='0'?1:zoom+(e.key==='-'?-1:1))
+ }
+})
+window.addEventListener('resize',()=>{if(dialog.open)requestAnimationFrame(()=>{if(dialog.open)size(zoom,false,null,true)})})
 toggle('lens',i=>{
  list('.phonecase .plate').forEach((plate,k)=>{
   plate.hidden=k!==i
@@ -66,7 +102,27 @@ toggle('lens',i=>{
 list('.plate').forEach(item=>item.querySelector('button').onclick=()=>{
   const src=item.querySelector('img');photo.src=src.src;photo.alt=src.alt
   $('.credit').innerHTML=item.querySelector('.caption').innerHTML
-  opener=src.classList.contains('detail')?src.parentElement:src;dialog.showModal();size(1,true);animate(dialog,[{opacity:0},{opacity:1}],260)
+  const page=src.getAttribute('src').split('/').pop()
+  const notes={
+   'math29.png':'Both students ask for the answer. The ordinary chatbot starts solving. The tutor asks the student to name a transformation first.',
+   'math10.png':'Standard chat went from 13.7 points ahead in practice to 5.4 points behind on the exam. The tutor’s exam estimate was −0.4.',
+   'henkel.jpg':'The last two rows show the trade. Zooming preserved detail, but students could place only 45% of those objects in the right room.',
+   'pew-summary.webp':'77% saw better research habits. 87% saw a generation easily distracted by digital technology.',
+   'pew2.webp':'The survey reached Advanced Placement and National Writing Project teachers. That matters when you interpret the results.',
+   'poll1.png':'Negative effect on society — social media 53%, artificial intelligence 43%.',
+   'poll2.png':'Negative effect on the respondent’s own life — social media 30%, artificial intelligence 26%.',
+   'ai-chart.webp':'53% expected AI to make people worse at thinking creatively.',
+   'brain1.png':'Each little head is a comparison between writing conditions. The lines represent estimates of electrical connectivity.',
+   'insta-post.webp':'An internal study used focus groups and diaries to examine comparisons of appearance on Instagram.',
+   'senate.webp':'Instagram’s head describes the company’s responsibility for the safety of young users.'
+  }
+  if(notes[page]){
+   const note=document.createElement('span');note.className='reading';note.textContent=notes[page];$('.credit').prepend(note)
+  }
+  opener=src.classList.contains('detail')?src.parentElement:src
+  firstFocus=null
+  ratio=(src.naturalWidth||Number(src.getAttribute('width')))/(src.naturalHeight||Number(src.getAttribute('height')))
+  dialog.showModal();size(1,true);animate(dialog,[{opacity:0},{opacity:1}],260)
 })
 const exercise=$('#exercise'),initial=exercise.innerHTML
 exercise.onclick=e=>{
@@ -81,6 +137,30 @@ exercise.onclick=e=>{
  exercise.querySelector('button').focus({preventScroll:true})
 }
 const rooms=list('article'),nav=list('.heads a'),reader=$('.reader')
+const jump=$('#jump'),drawer=$('#drawer')
+function setupIndex(){
+ drawer.replaceChildren()
+ for(const a of [...nav,$('.home')]){
+  const link=a.cloneNode(true)
+  link.removeAttribute('class')
+  link.onclick=()=>setIndex(false)
+  drawer.append(link)
+ }
+}
+function setIndex(open){
+ jump.setAttribute('aria-expanded',String(open))
+ drawer.hidden=!open
+ if(open){
+  setupIndex()
+  animate(drawer,[{opacity:.45,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],250)
+ }
+}
+jump.onclick=()=>setIndex(drawer.hidden)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!drawer.hidden){setIndex(false);jump.focus({preventScroll:true})}
+})
+document.addEventListener('click',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!jump.contains(e.target))setIndex(false)})
+reader.addEventListener('focusout',e=>{if(!reader.contains(e.relatedTarget)&&!drawer.hidden)setIndex(false)})
 const exhibits=list('.showpiece,.museum,.quote,.data,.poll,.press,.exit')
 const line=$('.line'),segments=list('.line i')
 let active=-2, pending=false
@@ -99,6 +179,7 @@ function read(){
   return Math.max(0,Math.min(1,(h-top)/Math.min(h*.53,el.offsetHeight*.85)))
  })
  if(i!==active){
+  if(i<0)setIndex(false)
   active=i
   nav.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
   reader.classList.toggle('active',i>=0)
@@ -189,7 +270,7 @@ for(const image of list('main img')){
  image.addEventListener('error',()=>{wrap.querySelector('.retry')?.remove();failed()})
  if(image.complete)image.naturalWidth?loaded():failed()
 }
-const findings=[["809627","2009-09-07","Social","claim","809627","dumber"],["7197753","2014-02-07","Social","question","7197753","stupid"],["10875191","2016-01-10","Social","claim","10875191","dumber"],["16130072","2018-01-12","Social","claim","16130072","dumber"],["16131090","2018-01-12","Social","question","16130072","dumber"],["31060917","2022-04-17","Social","claim","31060917","stupid"],["35409144","2023-04-02","AI","claim","35409144","dumber"],["35615753","2023-04-18","AI","claim","35615753","dumb"],["38768755","2023-12-26","Social","question","38768755","stupid"],["38832661","2024-01-01","Social","question","38768755","stupid"],["40678990","2024-06-14","AI","claim","40678990","dumb"],["40747673","2024-06-21","AI","question","40747673","dumber"],["43010372","2025-02-11","AI","question","43010372","dumb"],["43126777","2025-02-21","AI","question","43126777","dumber"],["43381215","2025-03-16","AI","claim","43381215","dumb"],["43577080","2025-04-04","AI","claim","43577080","stupid"],["43821242","2025-04-28","AI","question","43821242","dumber"],["43828388","2025-04-29","AI","claim","43828388","dumber"],["43850804","2025-04-30","AI","question","43850804","dumber"],["43990012","2025-05-14","AI","claim","43990012","dumber"],["44059086","2025-05-22","AI","question","43126777","dumber"],["44105013","2025-05-27","AI","claim","44105013","stupid"],["44248076","2025-06-11","AI","denial","44248076","dumber"],["44274525","2025-06-14","AI","claim","44274525","dumb"],["44323314","2025-06-19","AI","claim","44323314","dumber"],["44373853","2025-06-25","AI","question","44373853","stupid"],["44405350","2025-06-28","AI","question","44405350","dumber"],["44534249","2025-07-11","AI","denial","44534249","stupider"],["44570491","2025-07-15","AI","claim","44570491","dumber"],["44593381","2025-07-17","AI","question","44593381","stupid"],["44601784","2025-07-18","AI","question","44593381","stupid"],["44665651","2025-07-24","AI","claim","44665651","dumb"],["44701545","2025-07-27","AI","question","44701545","stupid"],["44821205","2025-08-07","AI","question","44593381","stupid"],["44858641","2025-08-10","AI","claim","44858641","stupid"],["44976815","2025-08-21","AI","claim","44976815","dumber"],["45265443","2025-09-16","AI","prevention","45265443","stupid"],["45270787","2025-09-17","AI","prevention","45265443","stupid"],["45286194","2025-09-18","AI","prevention","45265443","stupid"],["45422044","2025-09-30","AI","question","45422044","dumber"],["45567617","2025-10-13","AI","prevention","45265443","stupid"],["45679307","2025-10-23","AI","claim","45679307","dumb"],["45867558","2025-11-09","AI","question","45867558","dumber"],["45942793","2025-11-16","AI","claim","45867558","dumber"],["46338803","2025-12-20","AI","claim","46338803","stupid"]]
+const findings=[["809627","2009-09-07","Social","claim","809627","dumber"],["7197753","2014-02-07","Social","question","7197753","stupid"],["10875191","2016-01-10","Social","claim","10875191","dumber"],["16130072","2018-01-12","Social","claim","16130072","dumber"],["16131090","2018-01-12","Social","question","16130072","dumber"],["31060917","2022-04-17","Social","claim","31060917","stupid"],["35409144","2023-04-02","AI","claim","35409144","dumber"],["35615753","2023-04-18","AI","claim","35615753","dumb"],["37113918","2023-08-13","AI","question","37113918","dumb"],["38768755","2023-12-26","Social","question","38768755","stupid"],["38832661","2024-01-01","Social","question","38768755","stupid"],["40678990","2024-06-14","AI","claim","40678990","dumb"],["40747673","2024-06-21","AI","question","40747673","dumber"],["43010372","2025-02-11","AI","question","43010372","dumb"],["43126777","2025-02-21","AI","question","43126777","dumber"],["43381215","2025-03-16","AI","claim","43381215","dumb"],["43577080","2025-04-04","AI","claim","43577080","stupid"],["43821242","2025-04-28","AI","question","43821242","dumber"],["43828388","2025-04-29","AI","claim","43828388","dumber"],["43850804","2025-04-30","AI","question","43850804","dumber"],["43990012","2025-05-14","AI","claim","43990012","dumber"],["44059086","2025-05-22","AI","question","43126777","dumber"],["44105013","2025-05-27","AI","claim","44105013","stupid"],["44248076","2025-06-11","AI","denial","44248076","dumber"],["44274525","2025-06-14","AI","claim","44274525","dumb"],["44323314","2025-06-19","AI","claim","44323314","dumber"],["44373853","2025-06-25","AI","question","44373853","stupid"],["44405350","2025-06-28","AI","question","44405350","dumber"],["44534249","2025-07-11","AI","denial","44534249","stupider"],["44570491","2025-07-15","AI","claim","44570491","dumber"],["44593381","2025-07-17","AI","question","44593381","stupid"],["44601784","2025-07-18","AI","question","44593381","stupid"],["44665651","2025-07-24","AI","claim","44665651","dumb"],["44701545","2025-07-27","AI","question","44701545","stupid"],["44821205","2025-08-07","AI","question","44593381","stupid"],["44858641","2025-08-10","AI","claim","44858641","stupid"],["44976815","2025-08-21","AI","claim","44976815","dumber"],["45265443","2025-09-16","AI","prevention","45265443","stupid"],["45270787","2025-09-17","AI","prevention","45265443","stupid"],["45286194","2025-09-18","AI","prevention","45265443","stupid"],["45422044","2025-09-30","AI","question","45422044","dumber"],["45567617","2025-10-13","AI","prevention","45265443","stupid"],["45679307","2025-10-23","AI","claim","45679307","dumb"],["45867558","2025-11-09","AI","question","45867558","dumber"],["45942793","2025-11-16","AI","claim","45867558","dumber"],["46338803","2025-12-20","AI","claim","46338803","stupid"]]
 const rule=$('#rule')
 function count(){
  const mode=rule.selectedIndex

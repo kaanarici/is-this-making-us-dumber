@@ -8,9 +8,9 @@ In a second pass, the title had to connect use of a technology to a possible los
 
 | Rule | AI | Other social media | Instagram |
 | --- | ---: | ---: | ---: |
-| All titles raising the argument | 37 | 8 | 0 |
+| All titles raising the argument | 38 | 8 | 0 |
 | Affirmative claims only | 17 | 4 | 0 |
-| Earliest admitted appearance of each exact URL plus standalone text submissions | 30 | 6 | 0 |
+| Earliest admitted appearance of each exact URL plus standalone text submissions | 31 | 6 | 0 |
 | Only titles using the word “dumber” | 16 | 4 | 0 |
 
 These are raw counts, not shares of overall platform coverage. Neither submission volume nor the number of years a product existed was constant. The technology names differ in scope, and Hacker News has an unusually technical audience. A headline might be sarcastic, revised after submission, or at odds with the linked article.
@@ -24,3 +24,11 @@ Run `python3 count_hn.py` to recount. Run `python3 count_hn.py --refresh` to que
 ## Other archives
 
 The [Guardian method](guardian-method.txt) documents the newspaper data. The [address study](addresses/methods.md) includes its own replication script. The two-month check in [dumber.py](dumber.py) isolates July 2023 and September 2025 at Business Insider. This is an illustration of false positives and omissions chosen after looking at the data.
+
+## Classification audit and correction
+
+Two fresh AI reviewers separately read the same 286 candidate titles in shuffled orders. Each received the same inclusion rules, with the previous classifications, source, date, engagement and other reviewer’s decisions withheld. They agreed on inclusion for 285 of 286 titles. This measures consistency within one model family. The reviewers can share errors. There was no independent human coding.
+
+Both reviewers included [a direct question about AI](https://news.ycombinator.com/item?id=37113918) that the first pass missed. The correction raises the original AI count from 37 to 38 and the count after exact URL deduplication from 30 to 31. The affirmative count stays at 17. On [one borderline title](https://news.ycombinator.com/item?id=44641310) the reviewers disagreed. We kept the exclusion for intent alone. Including it raises the AI count to 39. See [all the decisions](title-review.csv). The comments column is the indexed comment count in the same snapshot. A comment is neither a reader nor a vote of agreement.
+
+[Matched address study](matched/README.md) applies identical phrase rules within each publisher over the same windows. Its units are addresses. Keep them distinct from the newspaper headline analysis.

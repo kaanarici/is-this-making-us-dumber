@@ -1,0 +1,37 @@
+publisher,start,end,topic,n_urls,four-words,four-words_per_1000,thinking-phrases,thinking-phrases_per_1000,health-phrases,health-phrases_per_1000
+The Atlantic,2010,2025,social,3314,4,1.207,0,0.0,8,2.414
+The Atlantic,2010,2025,instagram,235,1,4.255,0,0.0,2,8.511
+The Atlantic,2010,2025,ai,527,0,0.0,0,0.0,0,0.0
+The Atlantic,2010,2022,social,3131,4,1.278,0,0.0,5,1.597
+The Atlantic,2010,2022,instagram,221,1,4.525,0,0.0,1,4.525
+The Atlantic,2010,2022,ai,117,0,0.0,0,0.0,0,0.0
+The Atlantic,2020,2022,social,225,0,0.0,0,0.0,0,0.0
+The Atlantic,2020,2022,instagram,20,0,0.0,0,0.0,0,0.0
+The Atlantic,2020,2022,ai,33,0,0.0,0,0.0,0,0.0
+The Atlantic,2023,2025,social,183,0,0.0,0,0.0,3,16.393
+The Atlantic,2023,2025,instagram,14,0,0.0,0,0.0,1,71.429
+The Atlantic,2023,2025,ai,410,0,0.0,0,0.0,0,0.0
+Business Insider,2010,2025,social,25372,13,0.512,0,0.0,63,2.483
+Business Insider,2010,2025,instagram,3381,1,0.296,0,0.0,19,5.62
+Business Insider,2010,2025,ai,9589,11,1.147,9,0.939,10,1.043
+Business Insider,2010,2022,social,21410,10,0.467,0,0.0,48,2.242
+Business Insider,2010,2022,instagram,2897,1,0.345,0,0.0,17,5.868
+Business Insider,2010,2022,ai,1574,4,2.541,1,0.635,2,1.271
+Business Insider,2020,2022,social,9422,2,0.212,0,0.0,34,3.609
+Business Insider,2020,2022,instagram,1419,1,0.705,0,0.0,8,5.638
+Business Insider,2020,2022,ai,664,1,1.506,1,1.506,1,1.506
+Business Insider,2023,2025,social,3962,3,0.757,0,0.0,15,3.786
+Business Insider,2023,2025,instagram,484,0,0.0,0,0.0,2,4.132
+Business Insider,2023,2025,ai,8015,7,0.873,8,0.998,8,0.998
+The Guardian (three tags),2010,2025,social,5802,5,0.862,4,0.689,65,11.203
+The Guardian (three tags),2010,2025,instagram,930,1,1.075,1,1.075,19,20.43
+The Guardian (three tags),2010,2025,ai,2758,4,1.45,4,1.45,11,3.988
+The Guardian (three tags),2010,2022,social,4664,5,1.072,3,0.643,45,9.648
+The Guardian (three tags),2010,2022,instagram,777,1,1.287,1,1.287,16,20.592
+The Guardian (three tags),2010,2022,ai,573,1,1.745,0,0.0,2,3.49
+The Guardian (three tags),2020,2022,social,1107,0,0.0,3,2.71,15,13.55
+The Guardian (three tags),2020,2022,instagram,178,0,0.0,1,5.618,8,44.944
+The Guardian (three tags),2020,2022,ai,166,1,6.024,0,0.0,0,0.0
+The Guardian (three tags),2023,2025,social,1138,0,0.0,1,0.879,20,17.575
+The Guardian (three tags),2023,2025,instagram,153,0,0.0,0,0.0,3,19.608
+The Guardian (three tags),2023,2025,ai,2185,3,1.373,4,1.831,9,4.119
