@@ -375,3 +375,81 @@ main img:not(.loaded){background:var(--preview) center/contain no-repeat}
 @media(max-width:365px){#bars span{font-size:.8rem}#bars b{font-size:.94rem}.controls{flex-wrap:wrap}.rack .byline{font-size:.75rem}#period button{font-size:.9rem}.recall .choices{gap:.25rem}}
 @media(min-width:64rem) and (max-height:850px){.rack .press{aspect-ratio:1.44/1;padding:3.5%}.rack .print{font-size:10cqw;margin:4% 0}.rack .mast{font-size:9.5cqw}.rack .byline{padding-top:2%}}
 @media(prefers-reduced-motion:reduce){.showpiece{transform:none!important}}
+
+.dispatch{margin:1.4rem 0}
+.dispatch a{display:block;background:#f6f6ef;color:#111;text-decoration:none;font-family:Verdana,Arial,sans-serif;border:1px solid #bbb8a8}
+.dispatch span{display:flex;justify-content:space-between;align-items:center;font-size:.81rem;padding:.55rem .75rem}
+.dispatch span:first-child{background:#ff6600}
+.dispatch span b{font-size:1rem;letter-spacing:-.04em}
+.dispatch strong{display:block;font-weight:400;letter-spacing:-.03em;font-size:clamp(1.2rem,5.4vw,1.65rem);line-height:1.2;padding:1.05rem .75rem .25rem}
+.dispatch span:last-child{color:#55534d;padding-bottom:.95rem}
+.dispatch figcaption{margin-top:.5rem}
+#sample{margin:0 0 1rem;gap:0}
+#sample button{border-color:#59574d}
+#sample button+button{border-left:0}
+#sample button[aria-pressed=true],#sample button:hover{color:#fffbee;background:#26251e}
+#submissions p{font-size:1rem;line-height:1.42;margin:.7rem 0}
+#submissions .folder a{font-size:.92rem}
+.newsrate{font-variant-numeric:tabular-nums;margin:.9rem 0 1.2rem}
+.newsrate div{display:flex;align-items:baseline;justify-content:space-between;gap:.32rem;margin-top:.75rem;font-size:1rem;font-stretch:91%;font-weight:590}
+.newsrate span+span{font-size:.89rem;font-weight:425}
+.newsrate b{font-size:1.68rem;letter-spacing:-.03em;font-stretch:81%}
+.newsrate div:nth-child(1),.newsrate i:nth-child(2){color:var(--ai)}
+.newsrate div:nth-child(3),.newsrate i:nth-child(4){color:var(--sm)}
+.newsrate i{height:.9rem;background:#fffdf6;display:block}
+.newsrate i:after{background:currentColor;width:var(--n);height:100%;content:'';display:block;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){.entered .newsrate i:after{animation:uncover .85s cubic-bezier(.22,.72,.24,1) both}}
+@media(max-width:360px){.newsrate div{font-size:.93rem}.newsrate span+span{font-size:.8rem}.dispatch span{font-size:.75rem}.dispatch span b{font-size:.91rem}}
+#papers{scroll-margin-top:.75rem}
+.colophon{margin:2rem 0 1rem;border-top:1px solid var(--rule);padding-top:1.1rem;font-size:1rem;font-weight:560}
+.colophon small{margin-top:.5rem;font-weight:440}
+.home{margin-top:1.4rem}
+.folder summary{min-height:52px}
+#headline .rack .print{letter-spacing:-.05em}
+.choices button:focus:not(:focus-visible){outline:none}
+#rateList a,#glist a{min-height:44px}
+@media(max-width:63.99rem){
+ .brief article,.brief article:first-of-type{padding-top:1.35rem;padding-bottom:.85rem}
+ article p{line-height:1.52}
+ article>p+p{margin-top:1em}
+ .dossier,.scan,.storiesWall,.slope,.census,.archivebox,.poll,.museum,.data,.teachers,.phonecase{margin-block:1.5rem}
+ .phonecase .enlarge img{padding:1.05rem}
+ .folder .talk{margin:.35rem 0}
+}
+@media (hover:none){
+ #period button:not([aria-pressed=true]):hover,#sample button:not([aria-pressed=true]):hover,.recall button:not([aria-pressed=true]):hover{color:inherit;background:none}
+}
+
+/* A selected option must stay distinguishable from its hovered neighbor. */
+@media(hover:hover){
+ .choices button[aria-pressed=false]:hover,.audience button[aria-pressed=false]:hover,
+ #sample button[aria-pressed=false]:hover,#period button[aria-pressed=false]:hover,
+ #gridlist button[aria-pressed=false]:hover,#lens button[aria-pressed=false]:hover{
+   background:color-mix(in srgb,currentColor 8%,transparent);color:inherit
+ }
+}
+#editions button,#period button,#sample button,.archivebox .choices button,.recall .choices button{
+ transition:none
+}
+#editions button:focus-visible,#period button:focus-visible,#sample button:focus-visible,.recall .choices button:focus-visible{
+ outline:3px solid #a2582b;outline-offset:2px;position:relative;z-index:1
+}
+#register a,#rateList a,#glist a{min-height:44px}
+#rateList a:hover,#glist a:hover,#register a:hover{text-decoration:underline}
+#focus{scroll-margin-top:1.4rem}
+@media(max-width:63.99rem){
+ .readerNav>span{letter-spacing:-.015em}
+ .readerNav a,.readerNav #jump{line-height:1.15}
+ .subhead{margin:1.65rem 0 .8rem}
+ .notes{margin-top:1.25rem}
+ .archivebox figcaption,.phonecase .caption{min-height:0}
+ .sheet .heads li:nth-child(n) a{min-height:2.85rem}
+}
+@media(max-width:360px) and (max-height:630px){
+ .sheet .heads li:nth-child(n) a{min-height:44px;padding:.45rem 0}
+ .title{margin-top:.6rem}
+ .eye{padding:.75rem 0}
+ .eye svg{max-height:14svh}
+ .readerNav>span{font-size:.91rem}
+}
+@media(prefers-reduced-motion:reduce){.showpiece,.rack,.press,.museum,.data,.exit,.poll{transform:none!important}}

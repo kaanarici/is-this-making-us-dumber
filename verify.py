@@ -66,3 +66,38 @@ for tag,n,d in [('social',28686,0),('instagram',3616,0),('ai',10116,4)]:
     subset = [r for r in urls if r[tag]=='1']
     assert len(subset)==n and sum(int(r['dumber']) for r in subset)==d
 print('Verified all local links, 22 images, both interactive charts and the three archive totals.')
+
+reviews = {r['id']:r for r in rows('title-review.csv')}
+assert len(reviews)==286
+assert sum(r['review_a']!=r['review_b'] for r in reviews.values())==1
+assert all(r['final']==next(p['stance'] for p in posts if p['id']==i) for i,r in reviews.items())
+comments = data('comments')
+assert comments == {i:int(r['comments']) for i,r in reviews.items() if r['final']!='excluded'}
+for name, count, silent in [('AI',784,14),('Social',235,4)]:
+    thread_counts = [comments[r[0]] for r in included if r[2]==name]
+    assert sum(thread_counts)==count and thread_counts.count(0)==silent
+intervals = [(2010,2025),(2020,2022),(2023,2025)]
+for topic, den in data('denominators').items():
+    for idx, (start,end) in enumerate(intervals):
+        subset = [r for r in cards if r['topic']==topic and start<=int(r['date'][:4])<=end]
+        assert len(subset)==den[idx]
+        chosen=[r['thinking'] for r in subset if r['thinking']]
+        reduced=[t for t in chosen if not re.search('brain.?rot|rotting our brains',t)]
+        if start==2023:
+            assert (len(chosen),len(reduced))=={'AI':(5,4),'Social media':(10,4),'Instagram':(0,0)}[topic]
+volume = rows('volume.csv')
+assert len(volume)==48
+assert sum(int(r['all_titled']) for r in volume if r['topic']=='AI')==4380103
+for t,n,k in [('Social',132666,8),('AI',123105,35),('Instagram',6654,0)]:
+    sample=[r for r in volume if r['topic']==t]
+    assert sum(int(r['titles']) for r in sample)==n
+    assert sum(int(r['discussions']) for r in sample)==k
+    for r in sample:
+        y=r['year']
+        assert y!='2023'
+        count=sum(it[1].startswith(y) and it[2]==t for it in included)
+        assert int(r['discussions'])==count+int(y=='2009' and t=='Social')
+assert [(int(r['discussions']),int(r['titles'])) for r in volume if r['topic']=='AI'][-2:]==[(2,32821),(33,48445)]
+urls=rows('matched/windows.csv')
+assert [(r['n_urls'],r['four-words'],r['health-phrases']) for r in urls if r['topic']=='instagram' and r['start']=='2010' and r['end']=='2025']==[('235','1','2'),('3381','1','19'),('930','1','19')]
+print('Verified review votes, comments, common windows, wording controls and second HN sample.')

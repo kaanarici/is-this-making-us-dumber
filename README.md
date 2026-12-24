@@ -20,6 +20,8 @@ In this sample, the literal accusation caught on among Hacker News submitters in
 | [The Guardian](research/guardian-ledger.csv) | 16,213 distinct URLs in three overlapping topic archives, 2010–25 | The thinking list matched 15 of 10,964 social media headlines, 2 of 2,153 Instagram headlines and 7 of 4,295 AI headlines. |
 | [The Atlantic and Business Insider](research/addresses/methods.md) | 847,048 distinct URLs from 384 monthly sitemaps, 2010–25 | 44 paths contained the word “dumber.” Of those, four also named AI or a model. None of the four blamed AI for making people dumber. |
 
+[The second Hacker News count](research/README.md#how-much-more-was-hacker-news-talking-about-ai) uses 4,380,103 titles to adjust for how often the forum mentioned each technology. It includes a Facebook submission missing from the primary index and excludes the incomplete year 2023. See [the yearly denominators](research/volume.csv) and [the two source revisions](research/volume.py).
+
 The rows measure different things. Keep the units separate. The records and classifications were assembled and reviewed with AI assistance. No claim of independent human coding or preregistration is intended.
 
 ### Reproduce the figures
@@ -31,6 +33,7 @@ python3 verify.py
 cd research
 python3 count_hn.py
 python3 count.py guardian-ledger.csv
+python3 matched/compare.py
 ```
 
 - [Hacker News method and exclusions](research/README.md) · [Search and coding](research/count_hn.py)
@@ -41,4 +44,4 @@ For an independent refresh, use a working copy and the instructions in each meth
 
 ## Source material
 
-The images are shown for criticism, research and historical comparison. Source links and credits accompany each exhibit, including the Bellarmine photograph by Jllm06 (CC BY-SA 4.0) and the connectivity figure by Kosmyna and colleagues (CC BY-NC-SA). The opening TIME headline is a typeset reconstruction. Third-party material remains subject to its original terms. The reusable template uses its own illustrations and includes the [Archivo font license](assets/fonts/OFL.txt).
+The images are shown for criticism, research and historical comparison. Source links and credits accompany each exhibit, including the Bellarmine photograph by Jllm06 (CC BY-SA 4.0) and the connectivity figure by Kosmyna and colleagues (CC BY-NC-SA). The three opening headlines and the 2009 submission are typeset reconstructions. Third-party material remains subject to its original terms. The reusable template uses its own illustrations and includes the [Archivo font license](assets/fonts/OFL.txt).

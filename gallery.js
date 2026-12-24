@@ -17,12 +17,13 @@ const editions=[
 let issue=1, touchOrigin=null
 const papers=list('#papers .press')
 toggle('guess',i=>{
+ const keyboardGuess=document.activeElement?.matches(':focus-visible')
  list(".secret").forEach(s=>s.textContent="2014")
  $('#blank').textContent='Social Media';$('#blank').className='shown';$('#date').textContent='21 Feb 2014'
  $('#answer').textContent=(i?'You had it. ':'Social media. ')+editions[1][2]
  $('#guess').remove()
  $('#editions').hidden=false
- $('#editions button[aria-pressed=true]').focus({preventScroll:true})
+ if(keyboardGuess)$('#editions button[aria-pressed=true]').focus({preventScroll:true})
 })
 toggle('editions',i=>{
  if(issue===i)return
@@ -31,6 +32,7 @@ toggle('editions',i=>{
  issue=i
  const paper=papers[i]
  paper.hidden=false
+ if($('#papers').getBoundingClientRect().top<46)$('#papers').scrollIntoView({block:'start'})
  const [outlet,url,caption]=editions[i]
  $('#answer').textContent=caption
  $('#paperlink a').href=url
@@ -200,9 +202,11 @@ function read(){
  pending=false
  const h=innerHeight
  const starts=rooms.map(r=>r.getBoundingClientRect().top+scrollY)
- const bottom=Math.max(starts.at(-1)+1,document.documentElement.scrollHeight-h)
+ const endY=document.documentElement.scrollHeight-h
+ const bottom=Math.max(starts[0]+1,endY)
+ starts[starts.length-1]=Math.min(starts.at(-1),bottom-1)
  const y=Math.min(bottom,Math.max(starts[0],scrollY))
- const i=scrollY<starts[0]-60?-1:starts.reduce((a,v,j)=>v<=y+60?j:a,0)
+ const i=scrollY<starts[0]-86?-1:starts.reduce((a,v,j)=>v<=y+Math.max(86,Math.round(.12*h))?j:a,0)
  const progress=(y-starts[0])/(bottom-starts[0])
  const views=exhibits.map(el=>{
   if(!el.offsetHeight)return 0
@@ -227,13 +231,13 @@ function read(){
  const pct=String(Math.round(100*progress))
  if(line.getAttribute('aria-valuenow')!==pct)line.setAttribute('aria-valuenow',pct)
  segments.forEach((bar,j)=>{
-  const length=(starts[j+1]??bottom)-starts[j]
+  const length=Math.max(1,(starts[j+1]??bottom)-starts[j])
   bar.style.flexGrow=String(length)
   bar.style.setProperty('--filled',Math.min(1,Math.max(0,(y-starts[j])/length)).toFixed(4))
  })
  exhibits.forEach((el,k)=>{
   const v=views[k]
-  const scale=(.952+.048*v*(2-v)).toFixed(4)
+  const scale=(.945+.055*v*v*(3-2*v)).toFixed(4)
   if(el.style.getPropertyValue('--growth')!==scale)el.style.setProperty('--growth',scale)
   if(v>.16&&!el.classList.contains('entered')){
    el.classList.add('entered')
@@ -305,6 +309,12 @@ for(const image of list('main img')){
 }
 const findings=[["809627","2009-09-07","Social","claim","809627","dumber"],["7197753","2014-02-07","Social","question","7197753","stupid"],["10875191","2016-01-10","Social","claim","10875191","dumber"],["16130072","2018-01-12","Social","claim","16130072","dumber"],["16131090","2018-01-12","Social","question","16130072","dumber"],["31060917","2022-04-17","Social","claim","31060917","stupid"],["35409144","2023-04-02","AI","claim","35409144","dumber"],["35615753","2023-04-18","AI","claim","35615753","dumb"],["37113918","2023-08-13","AI","question","37113918","dumb"],["38768755","2023-12-26","Social","question","38768755","stupid"],["38832661","2024-01-01","Social","question","38768755","stupid"],["40678990","2024-06-14","AI","claim","40678990","dumb"],["40747673","2024-06-21","AI","question","40747673","dumber"],["43010372","2025-02-11","AI","question","43010372","dumb"],["43126777","2025-02-21","AI","question","43126777","dumber"],["43381215","2025-03-16","AI","claim","43381215","dumb"],["43577080","2025-04-04","AI","claim","43577080","stupid"],["43821242","2025-04-28","AI","question","43821242","dumber"],["43828388","2025-04-29","AI","claim","43828388","dumber"],["43850804","2025-04-30","AI","question","43850804","dumber"],["43990012","2025-05-14","AI","claim","43990012","dumber"],["44059086","2025-05-22","AI","question","43126777","dumber"],["44105013","2025-05-27","AI","claim","44105013","stupid"],["44248076","2025-06-11","AI","denial","44248076","dumber"],["44274525","2025-06-14","AI","claim","44274525","dumb"],["44323314","2025-06-19","AI","claim","44323314","dumber"],["44373853","2025-06-25","AI","question","44373853","stupid"],["44405350","2025-06-28","AI","question","44405350","dumber"],["44534249","2025-07-11","AI","denial","44534249","stupider"],["44570491","2025-07-15","AI","claim","44570491","dumber"],["44593381","2025-07-17","AI","question","44593381","stupid"],["44601784","2025-07-18","AI","question","44593381","stupid"],["44665651","2025-07-24","AI","claim","44665651","dumb"],["44701545","2025-07-27","AI","question","44701545","stupid"],["44821205","2025-08-07","AI","question","44593381","stupid"],["44858641","2025-08-10","AI","claim","44858641","stupid"],["44976815","2025-08-21","AI","claim","44976815","dumber"],["45265443","2025-09-16","AI","prevention","45265443","stupid"],["45270787","2025-09-17","AI","prevention","45265443","stupid"],["45286194","2025-09-18","AI","prevention","45265443","stupid"],["45422044","2025-09-30","AI","question","45422044","dumber"],["45567617","2025-10-13","AI","prevention","45265443","stupid"],["45679307","2025-10-23","AI","claim","45679307","dumb"],["45867558","2025-11-09","AI","question","45867558","dumber"],["45942793","2025-11-16","AI","claim","45867558","dumber"],["46338803","2025-12-20","AI","claim","46338803","stupid"]]
 const comments={"809627":0,"7197753":0,"10875191":118,"16130072":0,"16131090":107,"31060917":2,"35409144":1,"35615753":2,"37113918":2,"38768755":8,"38832661":0,"40678990":77,"40747673":16,"43010372":0,"43126777":3,"43381215":212,"43577080":4,"43821242":0,"43828388":0,"43850804":3,"43990012":80,"44059086":0,"44105013":2,"44248076":0,"44274525":1,"44323314":3,"44373853":0,"44405350":0,"44534249":0,"44570491":4,"44593381":2,"44601784":3,"44665651":10,"44701545":1,"44821205":3,"44858641":157,"44976815":89,"45265443":0,"45270787":0,"45286194":0,"45422044":3,"45567617":0,"45679307":14,"45867558":0,"45942793":0,"46338803":92}
+toggle('sample',i=>{
+ $('#normalized').hidden=!!i
+ $('#raw').hidden=!i
+ $('#sampleYear').textContent=i?'2009–2025':'16 full years'
+ animate(i?$('#raw'):$('#normalized'),[{opacity:.15,transform:'translateY(5px)'},{opacity:1,transform:'none'}],400)
+})
 const rule=$('#rule')
 function count(){
  const mode=rule.selectedIndex
