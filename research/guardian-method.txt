@@ -1,0 +1,96 @@
+How often did The Guardian ask if a technology was making us stupid?
+
+The data
+
+On 24 December 2026 we read the headline cards in three topic archives on
+theguardian.com. The window runs from 1 January 2010 through 31 December
+2025. The earliest Instagram card in that window dates to December 2010.
+
+Social media      https://www.theguardian.com/media/social-media
+Instagram         https://www.theguardian.com/technology/instagram
+AI                https://www.theguardian.com/technology/artificialintelligenceai
+
+Every page spanning the window was included. Each topic gives each distinct
+URL one vote, from a front-page investigation to a podcast, a gallery or a
+letter. The same URL can count in two or three topics. Two URLs for the
+same episode, such as a podcast and its repeat, count twice. Titles are the
+words on archive cards, without section labels, descriptions or bylines.
+The archive may reflect later edits. Page order changes as new work appears.
+
+The unit of observation is the headline. A question can introduce a defense
+of the technology. A headline about a stupid chatbot tells us nothing about
+the intelligence of its user. Some headlines omit the topic entirely.
+
+Coverage checks
+
+We found 16,213 distinct URLs in 17,412 topic rows on 872 archive pages.
+Social media covered pages 48 to 596, Instagram 10 to 117, and AI 117 to
+331. No page was missing between those boundaries. The archive timestamps
+were in reverse chronological order in all three topics. Of the included
+rows, 16,685 were dated by timestamp and 727 by URL. No two retained rows
+in one topic shared the same normalized URL. Across topics, 1,019 URLs
+appeared in both Social media and Instagram, 158 in both Social media and
+AI, and 37 in both Instagram and AI. Fifteen appeared in every topic.
+
+Files
+
+guardian-ledger.csv contains one row per topic and URL. The date comes from
+the card's UTC timestamp where available, otherwise from the date in the
+article URL. The page and position columns record the original observation.
+The position is counted from one. A single undated Social media card
+on page 271 at position 2 had an opaque /global/ link. We excluded it.
+Its title also appears on the adjacent page with a dated video URL. The names_topic column is 1 if the exact
+words Social media, Instagram or AI also appear in that topic's headline.
+The remaining columns give the phrases that matched each rule. Blank means
+no match. A vertical bar separates multiple phrases in the same headline.
+summary.json includes yearly and period counts and overlap across topics.
+count.py recounts the ledger and can read a fresh copy of the archives.
+
+Rules
+
+All rules are case-insensitive, with word boundaries. A headline counts at
+most once per list. The lists can overlap. Matching expressions are in count.py.
+
+thinking
+Dumber, stupider, dumbing down, a form of make followed by one word then
+dumb or stupid, brain rot or brain-rotting, rotting [one word] brain(s),
+critical thinking, attention span(s), ability to think. Hyphenated, spaced
+and closed spellings of brain rot are included.
+
+health
+Mental health, body image, self-harm or self-harming, eating disorder(s),
+self-esteem. A space can replace a hyphen in self-harm and self-esteem.
+
+dumb_stupid
+Dumb, dumber, dumbs, dumbing, stupid, stupider, stupidity.
+
+make_dumb_stupid
+Make, makes, made or making, then exactly one word, then dumb, dumber,
+stupid or stupider. This catches both "make us stupid" and "making me
+stupider". It misses looser formulations.
+
+broader
+Either thinking or dumb_stupid, plus attention, focus, concentration,
+distraction, distracted, brain(s), memory and thinking. This trades
+precision for coverage. A focus match can be a camera review.
+
+How to check the count
+
+Run python count.py guardian-ledger.csv with Python 3.10 or newer. No
+third-party Python packages are needed to recount the flags. The CSV
+records matches and links so readers can review the choices. It omits
+the complete text of the headlines. A fresh extraction requires curl,
+lxml, and a new empty directory. Run python count.py --collect new-archive,
+then python count.py --build new-archive in a separate working directory
+to avoid overwriting the saved ledger. The site may repaginate or change
+tag assignments. A live rerun may give slightly different figures.
+
+Limits
+
+The word lists were developed while reviewing examples. This is a
+descriptive comparison at one publication. An exact phrase can miss a
+perfect example, such as "Your attention didn’t collapse. It was stolen".
+A hit can concern a different subject, such as Love Island in a story tagged
+Instagram. Topics differ in age, size and editorial practice. These data
+cannot measure public sentiment, readership, impact on intelligence or
+the relative size of any backlash across the internet.

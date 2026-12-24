@@ -1,0 +1,73 @@
+source,month,url,social,instagram,ai,social-media-only,ai-short-list,dumber,thinking,memory,attention,mental-health,body-image,four-words,thinking-phrases,health-phrases,human_cognition_concern,reading
+atl,2010-05,https://www.theatlantic.com/technology/2010/05/report-zuckerberg-called-facebook-users-who-trust-him-dumb/345598/,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,An insult directed at users who trusted the founder.
+atl,2010-12,https://www.theatlantic.com/culture/2010/12/twitter-encourages-long-form-thinking/339303/,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Rebuttal. The article describes an existing complaint about short messages and defends Twitter.
+atl,2011-06,https://www.theatlantic.com/business/2011/06/it-makes-you-sound-stupid-bill-keller-likes-twitter-anyway/352044/,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Keller distinguishes how a person sounds on Twitter from a decline in intelligence.
+atl,2012-08,https://www.theatlantic.com/technology/2012/08/was-instagram-savvy-or-stupid-when-negotiating-facebook/324505/,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,Corporate negotiations.
+atl,2013-02,https://www.theatlantic.com/health/archive/2013/02/study-facebook-may-improve-memory/273439/,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,The URL raises the possibility of better recall.
+atl,2013-12,https://www.theatlantic.com/culture/2013/12/how-instagram-may-be-ruining-your-memory/355974/,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,The headline links Instagram to worse recall. The study tested taking photographs in a museum.
+atl,2014-06,https://www.theatlantic.com/business/archive/2014/06/hey-companies-people-arent-paying-attention-to-your-facebook-pages/425346/,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Attention to corporate posts.
+atl,2019-12,https://www.theatlantic.com/technology/archive/2019/12/fandom-twitter-ariana-grande-dumb-celebrities-stans/604057/,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Fans insulting celebrities.
+atl,2021-09,https://www.theatlantic.com/ideas/archive/2021/09/social-media-attention-alcohol-booze-instagram-twitter/620101/,1,1,0,1,0,0,0,0,1,0,0,0,0,0,1,The essay compares the pull of the feed on attention to drinking.
+atl,2023-03,https://www.theatlantic.com/technology/archive/2023/03/gpt-4-has-memory-context-window/673426/,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,Memory of the model.
+atl,2025-12,https://www.theatlantic.com/technology/2025/12/people-outsourcing-their-thinking-ai/685093/,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,The headline describes people handing thought over to AI.
+bi,2010-10,https://www.businessinsider.com/attention-new-parents-facebook-is-fixing-the-you-cant-tag-your-baby-problem-2010-9,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,An address to parents.
+bi,2011-02,https://www.businessinsider.com/how-stupid-facebook-games-made-zynga-the-most-profitable-company-ever-2011-2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,The games receive the insult.
+bi,2011-09,https://www.businessinsider.com/facebook-and-all-those-stupid-games-on-it-have-created-200000-american-jobs-2011-9,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,The games receive the insult.
+bi,2012-03,https://www.businessinsider.com/8-really-dumb-mistakes-facebook-claims-paul-ceglia-made-2012-3,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,A legal dispute.
+bi,2012-05,https://www.businessinsider.com/attention-facebook-investors-this-gm-ad-cancellation-is-big-bad-news-2012-5,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,An address to investors.
+bi,2012-05,https://www.businessinsider.com/facebook-tests-product-for-users-who-will-pay-to-get-the-attention-of-their-friends-2012-5,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Buying a larger audience.
+bi,2012-12,https://www.businessinsider.com/sexting-with-snapchat-teenagers-prove-they-arent-as-dumb-as-we-thought-2012-12,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,"A judgment of teenagers, with no link to cognitive decline."
+bi,2013-10,https://www.businessinsider.com/twitter-just-told-everyone-how-its-thinking-about-the-future-of-real-time-bidding-2013-10,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Twitter’s advertising strategy.
+bi,2014-09,https://www.businessinsider.com/zuckerberg-mansion-draws-attention-facebook-2014-9,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Interest in a house.
+bi,2014-09,https://www.businessinsider.com/facebook-cofounder-eduardo-saverin-is-turning-his-attention-to-car-service-startups-2014-9,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Investment priorities.
+bi,2014-11,https://www.businessinsider.com/facebook-app-issue-iphone-memory-2014-11,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Phone memory.
+bi,2015-04,https://www.businessinsider.com/in-memory-social-media-grief-facebook-2015-4,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,Memorials and mourning.
+bi,2015-08,https://www.businessinsider.com/how-a-startup-that-makes-fake-meat-from-plants-caught-the-attention-of-bill-gates-and-the-founders-of-twitter-2015-7,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Investor interest.
+bi,2015-09,https://www.businessinsider.com/facebooks-artificial-intelligence-research-director-robots-today-dumb-2015-9,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,Model capability.
+bi,2015-11,https://www.businessinsider.com/facebook-lord-of-the-rings-teach-memory-network-2015-11,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Computer memory.
+bi,2016-02,https://www.businessinsider.com/video-compilation-of-robot-fails-artificial-intelligence-dumb-2016-2,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,Robot performance.
+bi,2016-07,https://www.businessinsider.com/the-first-amendment-wont-stop-you-from-getting-fired-over-dumb-social-media-posts-2016-7,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,Employment consequences of posting.
+bi,2017-09,https://www.businessinsider.com/hearst-believes-it-can-challenge-facebook-by-thinking-like-amazon-2017-9,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,Hearst’s competitive strategy.
+bi,2017-10,https://www.businessinsider.com/the-sheer-volume-of-attention-on-the-world-series-houston-astros-los-angeles-dodgers-fox-youtube-tv-shows-why-brands-love-tv-2017-10,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,An audience metric.
+bi,2017-10,https://www.businessinsider.com/shock-over-facebook-and-google-embeds-in-trump-campaign-is-dumb-2017-10,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Reaction to a campaign tactic.
+bi,2018-09,https://www.businessinsider.com/ex-tesla-exec-checked-twitter-to-see-if-elon-musk-saying-dumb-stuff-2018-9,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,A judgment of things a person says.
+bi,2019-03,https://www.businessinsider.com/googles-artificial-intelligence-chief-john-giannandrea-says-computers-are-dumb-2015-10,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,Computer performance.
+bi,2019-11,https://www.businessinsider.com/facebook-libra-launch-ridiculously-stupid-r3-blockchain-david-rutter-2019-11,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Product strategy.
+bi,2020-04,https://www.businessinsider.com/will-arnetts-quibi-show-memory-hole-ripoff-youtube-channel-2020-4,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,Memory Hole is the name of a show.
+bi,2020-07,https://www.businessinsider.com/elon-musk-smart-people-doubt-ai-dumber-than-they-think-2020-7,0,0,1,0,1,1,0,0,0,0,0,1,1,0,0,Musk criticizes people who underestimate AI.
+bi,2021-04,https://www.businessinsider.com/tom-brady-instagram-nfl-jersey-numbers-rule-dumb-2021-4,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,The criticism concerns an NFL rule.
+bi,2021-04,https://www.businessinsider.com/how-to-catch-employers-attention-on-linkedin-twitter-and-instagram-2021-4,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,Job applications.
+bi,2022-02,https://www.businessinsider.com/tiktok-adhd-ads-predatory-cerebral-done-attention-deficit-hyperactivity-disorder-2022-2,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Advertising for attention deficit treatments.
+bi,2022-10,https://www.businessinsider.com/elon-musk-jeff-bezos-washington-post-less-attention-twitter-deal-2022-10,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Public reaction to acquisitions.
+bi,2022-11,https://www.businessinsider.com/elon-musk-said-charging-for-twitter-verification-might-be-dumb-2022-11,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Product pricing.
+bi,2023-01,https://www.businessinsider.com/i-outsourced-my-memory-remember-what-you-read-using-ai-2023-1,0,0,1,0,1,0,0,1,0,0,0,0,0,0,1,The reporter delegates memory to an AI tool and raises the risk of worse recall.
+bi,2023-07,https://www.businessinsider.com/gpt4-openai-ai-models-dont-improve-over-time-dumber-2023-7,0,0,1,0,1,1,0,0,0,0,0,1,1,0,0,Model performance. The headline asks whether AI models improve.
+bi,2023-07,https://www.businessinsider.com/meta-executive-ai-quite-stupid-opensource-llm-free-tech-2023-7,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,Model capability.
+bi,2023-07,https://www.businessinsider.com/openai-says-hasnt-made-gpt-4-dumber-after-insider-report-2023-7,0,0,1,0,0,1,0,0,0,0,0,1,1,0,0,Model performance. The company disputes a decline.
+bi,2023-07,https://www.businessinsider.com/openai-gpt4-ai-model-got-lazier-dumber-chatgpt-2023-7,0,0,1,0,1,1,0,0,0,0,0,1,1,0,0,Model performance. Users report poor results.
+bi,2023-08,https://www.businessinsider.com/ai-boyfriend-app-dating-chatbot-need-attention-2023-8,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,A simulated partner asks for attention.
+bi,2024-01,https://www.businessinsider.com/smart-home-speakers-amazon-echo-alexa-dumb-innovation-ai-2024-1,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,Device capabilities.
+bi,2024-03,https://www.businessinsider.com/ai-neurotech-allows-stroke-survivor-speak-brainwaves-thinking-paralyzed-2023-9,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,A stroke survivor communicates via a brain interface.
+bi,2024-07,https://www.businessinsider.com/elon-musk-twitter-blue-checks-fine-europe-very-dumb-2024-7,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,A regulatory dispute.
+bi,2024-09,https://www.businessinsider.com/jamie-dimon-tiktok-facebook-total-stupid-waste-of-time-2024-9,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,Criticism of time spent on apps.
+bi,2024-12,https://www.businessinsider.com/attention-series-a-analyze-sales-calls-ai-2024-10,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,Attention is the name of a startup.
+bi,2025-01,https://www.businessinsider.com/chilis-got-gen-z-attention-social-media-restaurant-meal-deals-2025-1,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,Restaurant marketing.
+bi,2025-02,https://www.businessinsider.com/anthropic-claude-3-7-sonnet-test-thinking-grok-chatgpt-comparison-2025-2,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,Model reasoning.
+bi,2025-04,https://www.businessinsider.com/openai-social-network-attention-human-generated-data-ai-model-training-2025-4,1,0,1,0,1,0,0,0,1,0,0,0,0,0,0,Access to social media data.
+bi,2025-04,https://www.businessinsider.com/chatgpt-memory-remember-everything-you-ever-told-it-2025-4,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,Memory of the chatbot.
+bi,2025-04,https://www.businessinsider.com/openai-research-chief-mira-murati-ai-startup-thinking-machines-2025-4,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,Thinking Machines is the name of a startup.
+bi,2025-05,https://www.businessinsider.com/musk-changed-twitter-algorithm-tweets-didnt-get-attention-book-2024-2,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,Audience response to posts.
+bi,2025-06,https://www.businessinsider.com/ai-impact-human-thinking-humane-intelligence-ceo-2025-6,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,A CEO advises against delegating thought.
+bi,2025-06,https://www.businessinsider.com/mira-murati-new-ai-startup-thinking-machines-funding-2025-4,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,Thinking Machines is the name of a startup.
+bi,2025-07,https://www.businessinsider.com/anthropic-cofounder-dumb-questions-ai-breakthroughs-jared-kaplan-2025-7,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,The value of asking simple questions.
+bi,2025-07,https://www.businessinsider.com/bluesky-ceo-ai-dont-outsource-thinking-2025-7,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,A CEO advises against handing all thought over to AI.
+bi,2025-08,https://www.businessinsider.com/openai-education-brain-rot-productive-struggle-vibe-coding-chatgpt-study-2025-8,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1,The education executive warns that students who use AI to get the answer may fail to learn.
+bi,2025-09,https://www.businessinsider.com/ai-chatgpt-robbing-students-of-critical-thinking-professor-says-2025-9,0,0,1,0,1,0,1,0,0,0,0,0,1,0,1,A professor warns of outsourcing thought to ChatGPT.
+bi,2025-09,https://www.businessinsider.com/six-seven-forty-one-gen-alpha-slang-meme-brainrot-ai-2025-9,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,Here brainrot names a meme genre.
+bi,2025-09,https://www.businessinsider.com/the-dod-phantom-neuro-ai-prosthetics-with-muscle-memory-2025-9,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,Muscle memory in a prosthetic system.
+bi,2025-10,https://www.businessinsider.com/use-case-ai-videos-dumb-pranks-sora-tiktok-deepfakes-2025-10,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,The pranks draw criticism.
+bi,2025-10,https://www.businessinsider.com/researcher-shares-5-ways-teachers-can-stop-ai-replacing-thinking-2025-10,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,Teachers are concerned about students outsourcing critical thinking.
+bi,2025-11,https://www.businessinsider.com/meta-soumith-chintala-mira-murati-thinking-machines-lab-pytorch-ai-2025-11,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,Thinking Machines is the name of a startup.
+bi,2025-12,https://www.businessinsider.com/how-to-use-ai-without-losing-critical-thinking-leading-physicist-2025-12,0,0,1,0,1,0,1,0,0,0,0,0,1,0,1,A physicist advises how to retain independent thinking while using AI.
+bi,2025-12,https://www.businessinsider.com/analog-hobbies-antidote-to-ai-brain-rot-career-path-2025-12,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,"Despite the URL, the article is about the appeal of analog hobbies."
+bi,2025-12,https://www.businessinsider.com/dell-price-hikes-memory-demand-ai-chip-race-computer-2025-12,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,Computer hardware.

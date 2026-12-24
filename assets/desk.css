@@ -1,0 +1,450 @@
+/* Intelligence Desk. Each weekday has its own paper colour; everything else is type. */
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format("woff2");
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+/* ---- Paper stock ---- */
+[data-day="1"] { --h: 243; --l: 0.8;  --c: 0.098 }  /* Monday, blue */
+[data-day="2"] { --h: 2;   --l: 0.81; --c: 0.112 }  /* Tuesday, pink */
+[data-day="3"] { --h: 97;  --l: 0.89; --c: 0.158; --wash: 0.034 }  /* Wednesday, yellow */
+[data-day="4"] { --h: 154; --l: 0.81; --c: 0.115 }  /* Thursday, green */
+[data-day="5"] { --h: 68;  --l: 0.81; --c: 0.142 }  /* Friday, orange */
+[data-day="6"] { --h: 31;  --l: 0.75; --c: 0.135 }  /* Saturday, red */
+[data-day="7"] { --h: 302; --l: 0.79; --c: 0.1 }    /* Sunday, lilac */
+
+[data-day] {
+  --stock: oklch(var(--l) var(--c) var(--h));
+  --stock-ink: oklch(0.2 0.035 var(--h));
+  --sheet: var(--stock);
+  --sheet-ink: var(--stock-ink);
+  --paper: oklch(0.977 var(--wash, 0.013) var(--h));
+  --tint: oklch(0.94 calc(var(--wash, 0.013) + 0.021) var(--h));
+  --ink: oklch(0.21 0.025 var(--h));
+  --soft: oklch(0.45 0.035 var(--h));
+  --line: oklch(0.6 0.15 var(--h));
+}
+@media (prefers-color-scheme: dark) {
+  [data-day] {
+    --sheet: oklch(calc(var(--l) * 0.42) calc(var(--c) * 0.72) var(--h));
+    --sheet-ink: oklch(0.955 0.02 var(--h));
+    --paper: oklch(0.175 0.012 var(--h));
+    --tint: oklch(0.235 0.022 var(--h));
+    --ink: oklch(0.92 0.012 var(--h));
+    --soft: oklch(0.74 0.025 var(--h));
+    --line: oklch(0.66 0.12 var(--h));
+  }
+}
+
+/* ---- Base ---- */
+*, ::before, ::after { box-sizing: border-box }
+html {
+  --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  background: var(--sheet);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* On iPhone, follow the text size set in Settings. */
+@supports (-webkit-touch-callout: none) {
+  html { font: -apple-system-body }
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.52 Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0 }
+ol, .trail ul, .sources, .band ul { list-style: none }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; text-decoration-color: var(--line); touch-action: manipulation }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.keep { white-space: nowrap }
+.skip { position: absolute; left: -99rem; z-index: 2; padding: 0.75rem 1.25rem; background: var(--ink); color: var(--paper) }
+.skip:focus { left: 0 }
+
+/* ---- The coloured sheet ---- */
+.sheet { container-type: inline-size; background: var(--sheet); color: var(--sheet-ink); padding: env(safe-area-inset-top) var(--gutter) 0 }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; min-height: 3.25rem; font-size: 1rem }
+.top h1 { font: inherit; font-weight: 600; margin-right: auto; white-space: nowrap }
+/* "Sunday 20 December" becomes "Sun 20 Dec" when the header is tight, at any text size. */
+@container (max-width: 21rem) { .more { display: none } .top { column-gap: 0.85rem } }
+@container (max-width: 26rem) { .top:has(a + a + a) .more { display: none } }
+.top a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none }
+.late { padding: 0.25rem 0 0.75rem; text-wrap: pretty }
+.late a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 640 }
+.heads { padding: 1.1rem 0 1.9rem }
+.heads a {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 1.4rem;
+  font-weight: 640;
+  font-stretch: 87%;
+  line-height: 1.15;
+  letter-spacing: -0.008em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.heads:not(.even) li:first-child a, .even a {
+  font-size: clamp(2.1rem, 11.2vw, 2.9rem);
+  font-weight: 740;
+  font-stretch: 80%;
+  line-height: 1;
+  letter-spacing: -0.016em;
+}
+.heads:not(.even) li:first-child { margin-bottom: 0.7rem }
+
+.quiet { font-size: 1.4rem; font-weight: 640 }
+/* What you have read keeps its place and gains a tick. */
+.heads a::after { content: ""; display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.28em; background: currentColor; clip-path: polygon(0 52%, 14% 38%, 38% 62%, 86% 10%, 100% 24%, 38% 90%); opacity: 0; scale: 0.6 }
+.heads .read::after { opacity: 1; scale: 1 }
+
+/* The space left under the headlines. It shows the number only when the number fits. */
+.room { position: relative; flex: 1 1 0; min-height: 0; container-type: size; margin-bottom: 1.3rem }
+.room .big { display: none; margin: 0 }
+@container (min-height: 5.6rem) { .room .big { display: flex; position: absolute; inset: auto 0 0 } }
+
+.days { display: flex; margin: 0 calc(var(--gutter) * -1) }
+.days a {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 3.6rem;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.days a span:first-child { font-size: 0.8rem; font-weight: 500 }
+.days a:focus-visible { outline-offset: -4px }
+/* A day that arrived since your last visit and has not been opened. */
+.unread::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor }
+.days .unread::before { position: absolute; top: 0.4rem; right: 0.4rem }
+.band .unread::before { display: block; margin: 0.15rem 0 0.4rem }
+.turn.unread::before { display: inline-block; margin-right: 0.5rem }
+
+/* On a phone the sheet is the whole first screen, with an edge of the reading paper showing. */
+@media (max-width: 43.99rem) and (orientation: portrait) {
+  .brief .sheet { display: flex; flex-direction: column; min-height: calc(100svh - 1.6rem) }
+  .days { margin-top: auto }
+}
+
+/* ---- Reading ---- */
+main { padding: 0 var(--gutter) }
+/* On a phone an edge of the sheet stays in view, one mark for each story. */
+.edge { position: sticky; top: 0; z-index: 1; display: flex; gap: 3px; margin: 0 calc(var(--gutter) * -1) -0.25rem; padding-top: env(safe-area-inset-top); background: var(--sheet) }
+.edge:not(.stuck) { opacity: 0 }
+.edge i { flex: 1; height: 0.25rem; background: var(--sheet-ink); opacity: 0.16 }
+.edge .past { opacity: 1 }
+article { padding: 2.4rem 0 1.5rem; scroll-margin-top: env(safe-area-inset-top) }
+.text > h2, .also > h2, .projects > h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.75rem;
+  font-weight: 720;
+  font-stretch: 83%;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h3 { font-size: 1.0625rem; font-weight: 680; line-height: 1.3; text-wrap: balance }
+.text > h3 { margin: 1.6rem 0 0.5rem; font-size: 1.3rem; font-stretch: 88%; line-height: 1.18 }
+p + p, p + ul, p + ol, ul + p, ol + p, .scroll + p, blockquote + p { margin-top: 0.85em }
+.text > ul, .text > ol, .note > ul, .note > ol, li > ul:not(.band ul), li > ol { padding-left: 1.2em; list-style: revert }
+li > ul, li > ol { margin-top: 0.4em }
+li + li { margin-top: 0.4em }
+strong { font-weight: 680 }
+code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere }
+pre { overflow-x: auto; padding: 1rem; background: var(--tint); line-height: 1.45 }
+blockquote { margin: 1em 0; padding-left: 1.25rem; color: var(--soft) }
+img { max-width: 100%; height: auto }
+.scroll { overflow-x: auto; margin: 1.2rem 0 }
+table { border-collapse: collapse; font-size: 0.9375rem; line-height: 1.35; font-variant-numeric: tabular-nums }
+th, td { padding: 0.55rem 1rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 6rem }
+.intro { padding-top: 2.4rem; font-size: 1.25rem; line-height: 1.42 }
+
+/* Evidence opens where the claim is made. */
+.evidence { margin-top: 1.4rem; background: var(--tint) }
+.evidence summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.1rem;
+  padding: 0.6rem 1rem;
+  font-weight: 620;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+summary::-webkit-details-marker { display: none }
+.evidence summary > span { margin-left: auto; font-weight: 400; color: var(--soft); white-space: nowrap }
+.evidence summary::after, .month summary::after {
+  content: "";
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: auto;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.evidence summary:has(> span)::after { margin-left: 0 }
+[open] > summary::after { background-size: 100% 2px, 0 0 !important }
+.evidence summary:active { background: color-mix(in oklab, var(--sheet) 45%, var(--tint)) }
+.evidence > div { padding: 0.25rem 1rem 1.1rem; font-size: 1rem; line-height: 1.5 }
+.note + .note { margin-top: 1.4rem }
+.note h3 { margin-bottom: 0.25rem }
+.sources { margin-top: 1rem }
+.sources li { margin: 0 }
+.sources a { display: block; padding: 0.65rem 0; border-top: 1px solid var(--line); line-height: 1.38; text-decoration: none }
+.sources b { display: block; font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.sources b span { font-weight: 400; color: var(--soft) }
+
+/* A line of memory: the day it dates from, on that day's paper. */
+.trail { margin-top: 1.5rem }
+.trail > h3 { margin-bottom: 0.35rem }
+.trail li { margin: 0 }
+.trail a { display: grid; grid-template-columns: 3.9rem 1fr; gap: 0.85rem; align-items: center; min-height: 2.75rem; padding: 0.3rem 0; line-height: 1.3; text-decoration: none }
+.tile {
+  display: inline-block;
+  padding: 0.3rem 0;
+  width: 3.9rem;
+  background: var(--stock);
+  color: var(--stock-ink);
+  font-size: 0.875rem;
+  font-weight: 640;
+  font-stretch: 88%;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.trail a > .tile { align-self: start; margin-top: 0.2rem }
+.projects b { display: block; font-size: 1.25rem; font-stretch: 85%; font-weight: 700; line-height: 1.2 }
+.also, .projects { margin-top: 0; padding: 2.4rem 0 1.2rem }
+.projects a { padding: 0.55rem 0 }
+
+/* ---- Charts ----
+   The day's paper is the background fact and ink is the point. In charts over days, each day keeps its own colour. */
+.fig { margin: 1.3rem 0 1.7rem; max-width: 34rem }
+.fig + .fig { margin-top: 2rem }
+.fig ul, .fig ol { padding: 0; list-style: none }
+.fig li { margin: 0 }
+.fig b { font-weight: 660; font-variant-numeric: tabular-nums; white-space: nowrap }
+.fig small { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--soft) }
+figcaption { margin-bottom: 0.6rem; font-weight: 640; line-height: 1.25; text-wrap: balance }
+.by { margin-top: 0.7rem; font-size: 0.9375rem; line-height: 1.4; color: var(--soft) }
+.big { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.3rem 0.9rem; margin-bottom: 0.9rem }
+.big b { font-size: clamp(5rem, 25vw, 7.5rem); font-weight: 780; font-stretch: 75%; line-height: 0.76; letter-spacing: -0.035em; font-variant-numeric: normal; padding-top: 0.1em }
+.big i { font-style: normal; font-size: 0.62em; letter-spacing: 0 }
+.note .big b { font-size: 3.6rem }
+.big span { flex: 1 1 8rem; font-size: 1.15rem; font-weight: 640; line-height: 1.15; text-wrap: balance }
+
+.bars li, .dots li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.4rem 0; line-height: 1.3 }
+.bars i { position: relative; grid-column: 1 / -1; height: 0.8rem; margin-top: 0.3rem }
+.bars i::after { content: ""; position: absolute; inset: 0 auto 0 var(--from); width: calc(var(--to) - var(--from)); background: var(--stock); transform-origin: 0 }
+.bars .guess i::after { background: none; border: 2px solid var(--stock); border-left-width: 0 }
+.share .bars i { background: var(--tint) }
+.change li:last-child i::after { background: var(--ink) }
+
+.dots svg { grid-column: 1 / -1; display: block; width: 100%; margin-top: 0.4rem; overflow: visible }
+.dots path { fill: none; stroke: var(--ink); stroke-width: 1.2 }
+.dots .full { stroke-width: 7; stroke-linecap: round }
+.few svg { max-width: 15rem }
+
+.steps li { position: relative; padding: 0 0 0.9rem 2.1rem; line-height: 1.3 }
+.steps li::before { content: ""; position: absolute; left: 0; top: 0.05rem; width: 1.25rem; height: 1.25rem; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 22% 52%, 42% 73%, 80% 32%, 71% 23%, 42% 54%, 31% 43%, 22% 52%, 0 0) }
+.steps .todo::before { background: none; clip-path: none; border: 2px solid var(--soft) }
+.steps .claim::before { content: "?"; display: grid; place-items: center; background: var(--stock); color: var(--stock-ink); clip-path: none; font-size: 1rem; font-weight: 740; line-height: 1 }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 0.5625rem; top: 1.5rem; bottom: 0.15rem; width: 2px; background: var(--soft); opacity: 0.5 }
+.steps li:last-child { padding-bottom: 0 }
+
+.numbers dl { display: flex; flex-wrap: wrap; gap: 0.9rem 1rem; margin: 0 }
+.numbers div { flex: 1 1 5.4rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem }
+.numbers dt { font-size: 0.9375rem; line-height: 1.25 }
+.numbers dd { margin: 0; font-size: 2.6rem; font-weight: 760; font-stretch: 75%; line-height: 0.9; letter-spacing: -0.02em }
+
+.plot { position: relative; --col: 0.8rem; --gap: 2px; --value: 3.4rem }
+.plot li { display: grid; grid-template-columns: minmax(0, 1fr) auto var(--value); align-items: center; min-height: 3.4rem; line-height: 1.2 }
+.plot a { padding: 0.3rem 0; font-weight: 640; overflow-wrap: anywhere; text-decoration: none }
+.plot b { text-align: right }
+.cols { display: flex; gap: var(--gap); align-items: flex-end; height: 2.7rem }
+.cols i { flex: none; width: var(--col); height: max(3px, var(--v, 0%)); background: var(--stock); transform-origin: 50% 100% }
+.cols i:not([style]) { height: 1px; background: var(--soft) }
+.plot input { position: absolute; inset: 0 var(--value) 0 auto; width: calc((var(--col) + var(--gap)) * var(--n) - var(--gap)); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; appearance: none }
+.plot input::-webkit-slider-thumb { appearance: none; width: var(--col); height: 100% }
+.plot:has(:focus-visible) .cols { outline: 2px solid; outline-offset: 2px }
+.plot a:focus-visible { outline-offset: -2px }
+.picking .cols i:not(.on) { opacity: 0.35 }
+.axis { display: flex; justify-content: flex-end; font-size: 0.9375rem; color: var(--soft); margin: 0 }
+.axis span { display: none }
+.axis output { font-weight: 640; color: var(--ink) }
+.solo .plot li { grid-template-columns: 1fr }
+.solo .plot b { grid-row: 1; justify-self: end; font-size: 1.25rem }
+.solo .cols { height: 9rem }
+.solo .cols i { flex: 1 }
+.solo .cols i.on { background: var(--ink) }
+.solo .plot input { inset: 0; width: 100% }
+.solo .axis { justify-content: space-between; margin-top: 0.3rem }
+.solo .axis span { display: inline }
+
+.map svg { display: block; width: 100%; max-width: 27rem }
+.map path { stroke: var(--paper); stroke-width: 1.2; stroke-linejoin: round }
+.map .land { fill: var(--tint) }
+.map .home { fill: var(--stock) }
+.map text { font-size: 12px; text-anchor: middle; fill: var(--soft) }
+.map text.home, .map .place { font-size: 15px; font-weight: 700; fill: var(--stock-ink) }
+.map .place { fill: var(--paper) }
+.map .tag { fill: var(--ink); stroke: none }
+
+.feeds table { width: 100%; table-layout: fixed; font-size: 0.9375rem }
+.feeds :is(th, td) { min-width: 0; padding: 0.2rem 0; border: 0; text-align: center; vertical-align: middle; font-weight: 400 }
+.feeds tbody th { text-align: left; padding-right: 0.5rem }
+.feeds thead th { width: min(2rem, 8.4vw); padding-bottom: 0.4rem; line-height: 1.15; font-weight: 640 }
+.feeds thead span { display: block; font-size: 0.8rem; font-weight: 400 }
+.feeds td:not(:empty)::before, .key span::before { content: ""; display: inline-block; width: 1.1rem; height: 1.1rem; vertical-align: middle; border: 2px solid var(--line) }
+.feeds .ok:not(:empty)::before { background: var(--stock); border-color: var(--stock) }
+.feeds .failed:not(:empty)::before { border: 0; background: linear-gradient(45deg, transparent 44%, var(--ink) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--ink) 44% 56%, transparent 56%) }
+.feeds .none:not(:empty)::before { border: 0; background: linear-gradient(var(--soft), var(--soft)) center / 0.6rem 2px no-repeat }
+.key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.8rem; font-size: 0.9375rem; color: var(--soft) }
+.key span::before { margin-right: 0.45rem }
+
+.photo img { display: block; width: 100%; background: var(--tint) }
+.photo a { display: block }
+
+.coverage { margin: 1.2rem 0 2.6rem }
+.turn {
+  display: block;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 1.6rem var(--gutter) calc(2.4rem + env(safe-area-inset-bottom));
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  text-decoration: none;
+}
+.turn b { display: block; margin-top: 0.4rem; font-size: 1.75rem; font-weight: 720; font-stretch: 83%; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance }
+
+/* ---- Projects ---- */
+.folio .even li + li { margin-top: 0 }
+.about { color: var(--soft) }
+/* The last two weeks, filled in that day's colour when the project came up. */
+.fortnight { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 0.9rem }
+.fortnight i { width: 1rem; height: 1.6rem; background: var(--tint) }
+.fortnight .on { background: var(--stock) }
+.fortnight span { margin-left: 0.6rem; font-size: 0.9375rem; color: var(--soft) }
+.asof { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.4rem; font-weight: 640 }
+.asof + h3 { margin-top: 0.9rem }
+.older { margin-top: 1.8rem }
+.older .evidence { margin-top: 0.4rem }
+.older .evidence summary { font-weight: 500 }
+.older .tile { flex: none }
+
+/* ---- Archive ---- */
+.archive main { padding: 0 0 env(safe-area-inset-bottom) }
+.find { padding: 0.8rem 0 1.4rem }
+.find label { display: block; margin-bottom: 0.4rem; font-weight: 600 }
+.find input { width: 100%; height: 3rem; padding: 0 0.9rem; border: 2px solid; border-radius: 0; background: transparent; color: inherit; font: inherit; appearance: none }
+.find p:not(:empty) { margin-top: 0.6rem }
+::highlight(found) { background-color: var(--sheet-ink); color: var(--sheet) }
+.month summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.6rem; padding: 0 var(--gutter); cursor: pointer; list-style: none }
+.month h2 { font-size: 1.4rem; font-weight: 700; font-stretch: 85% }
+.month summary span { margin-left: auto; color: var(--soft) }
+.month summary::after { margin-left: 0 }
+.month li { margin: 0 }
+.band { display: grid; grid-template-columns: 4.4rem 1fr; padding: 0.9rem var(--gutter) 1rem; background: var(--sheet); color: var(--sheet-ink); content-visibility: auto; contain-intrinsic-size: auto 11rem }
+.band a { text-decoration: none }
+.band .date { align-self: start; padding: 0.35rem 0; line-height: 1.1 }
+.band .date b { display: block; font-size: 2.1rem; font-weight: 740; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums }
+.band li a { display: block; padding: 0.38rem 0; line-height: 1.25; text-wrap: pretty }
+.band li:first-child a { font-weight: 660 }
+
+/* ---- Wider screens ---- */
+@media (hover: hover) and (pointer: fine) {
+  .top a:hover, .heads a:hover, .trail a:hover span, .band a:hover, .turn:hover b, .sources a:hover b { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px }
+  .text a:hover, .note a:hover { text-decoration-color: currentColor }
+}
+@media (min-width: 44rem) {
+  html { --gutter: max(1.25rem, calc((100vw - 40rem) / 2)) }
+}
+@media (min-width: 64rem) {
+  html { --gutter: 2.5rem }
+  .brief, .folio { display: grid; grid-template-columns: clamp(23rem, 35vw, 34rem) minmax(0, 1fr); background: var(--paper) }
+  .edge, .room { display: none }
+  .brief .sheet, .folio .sheet { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; overflow-y: auto }
+  .days { margin-top: auto }
+  .heads { padding-top: 2rem }
+  .heads a { font-size: clamp(1.45rem, 1.95vw, 2.1rem) }
+  .heads:not(.even) li:first-child a, .even a { font-size: clamp(2.6rem, 4.3vw, 4.8rem) }
+  .brief main, .folio main { --gutter: 3.5rem }
+  .brief article:first-of-type, .folio article:first-of-type { padding-top: 3.4rem }
+  .text, .also, .projects, .coverage, .intro, .brief article > .evidence, .folio article > aside { max-width: 38rem }
+  .text > h2 { font-size: 2.1rem }
+  /* The headline being read stays dark on the sheet. */
+  .heads.reading a { opacity: 0.72; transition: opacity 0.16s }
+  .heads.reading a[aria-current], .heads.reading a:hover, .heads.reading a:focus-visible { opacity: 1 }
+}
+@media (min-width: 84rem) {
+  .brief article, .folio article { display: grid; grid-template-columns: minmax(0, 35rem) minmax(17rem, 25rem); gap: 0 3.5rem; align-items: start }
+  .brief article > .evidence { margin-top: 0.3rem }
+  .folio article > aside { margin-top: 0.3rem }
+  .evidence > div { font-size: 0.9375rem }
+}
+@media (min-width: 64rem) {
+  .archive { --gutter: max(2.5rem, calc((100vw - 76rem) / 2)) }
+  .archive .find { max-width: 30rem }
+  .band { grid-template-columns: 7rem 1fr }
+  .band ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: 3rem }
+}
+
+/* ---- Touch ---- */
+:is(.top, .heads, .days, .trail, .band, .sources) a:active, .turn:active, summary:active { opacity: 0.55 }
+
+/* ---- Motion ----
+   Movement explains something or is left out: a sheet of paper unfolds from the day you tapped, a note opens where it
+   sits, and a chart draws itself once in the direction its numbers run. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --out: cubic-bezier(0.23, 1, 0.32, 1); --sheet-curve: cubic-bezier(0.32, 0.72, 0, 1) }
+
+  @view-transition { navigation: auto }
+  .sheet { view-transition-name: sheet }
+  ::view-transition-group(root) { animation-duration: 0.2s }
+  ::view-transition-group(sheet) { animation-duration: 0.36s; animation-timing-function: var(--sheet-curve); overflow: clip }
+  ::view-transition-old(sheet), ::view-transition-new(sheet) { width: auto; height: auto; animation-duration: 0.2s; animation-timing-function: var(--out) }
+
+  .ready summary::after { transition: background-size 0.2s var(--out) }
+  .ready details::details-content { display: grid; grid-template: 0fr / minmax(0, 1fr); opacity: 0; transition: grid-template-rows 0.28s var(--out), opacity 0.2s, content-visibility 0.28s allow-discrete }
+  .ready details[open]::details-content { grid-template-rows: 1fr; opacity: 1 }
+  .ready .evidence > div, .ready .month > ol { min-width: 0; min-height: 0; overflow: clip }
+  .ready .heads a::after { transition: opacity 0.16s, scale 0.24s var(--out) }
+  .ready .edge i { transition: opacity 0.2s }
+
+  .bars i::after, .cols i { transition: transform 0.7s var(--out) }
+  .bars li + li i::after { transition-delay: 0.08s }
+  .change li + li i::after { transition-delay: 0.2s }
+  .cols i { transition-duration: 0.45s; transition-delay: calc(sibling-index() * 40ms) }
+  .picking .cols i { transition: opacity 0.12s }
+  .dots svg { clip-path: inset(0); transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1) }
+  .dots .line { transition: clip-path 0.4s steps(var(--n)) 0.15s }
+  .map .home { transition: opacity 0.5s var(--out) }
+  .map .tag, .map .place { transition: opacity 0.2s 0.35s }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .wait *, .wait ::after { transition: none !important }
+  .wait .bars i::after { transform: scaleX(0) }
+  .wait.change li:last-child i::after { transform: scaleX(var(--was)) }
+  .wait .cols i { transform: scaleY(0) }
+  .wait.dots svg { clip-path: inset(0 0 100% 0) }
+  .wait.dots .line { clip-path: inset(0 100% 0 0) }
+  .wait :is(.home, .tag, .place) { opacity: 0 }
+}

@@ -1,0 +1,660 @@
+{
+  "snapshot": "2026-12-24",
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "topic_url_pairs": 17412,
+  "distinct_urls": 16213,
+  "topics": {
+    "Social media": {
+      "tag": "https://www.theguardian.com/media/social-media",
+      "first_page": 48,
+      "last_page": 596,
+      "pages": 549,
+      "earliest": "2010-01-01",
+      "latest": "2025-12-31",
+      "date_source": {
+        "timestamp": 10631,
+        "url": 333
+      },
+      "counts": {
+        "2010-2022": {
+          "total": 8422,
+          "thinking": 5,
+          "health": 52,
+          "dumb_stupid": 11,
+          "make_dumb_stupid": 0,
+          "broader": 64
+        },
+        "2023-2025": {
+          "total": 2542,
+          "thinking": 10,
+          "health": 30,
+          "dumb_stupid": 3,
+          "make_dumb_stupid": 0,
+          "broader": 36
+        },
+        "2010-2025": {
+          "total": 10964,
+          "thinking": 15,
+          "health": 82,
+          "dumb_stupid": 14,
+          "make_dumb_stupid": 0,
+          "broader": 100
+        }
+      },
+      "by_year": {
+        "2010": {
+          "total": 335,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 2
+        },
+        "2011": {
+          "total": 348,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2012": {
+          "total": 479,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2013": {
+          "total": 613,
+          "thinking": 0,
+          "health": 1,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 4
+        },
+        "2014": {
+          "total": 959,
+          "thinking": 0,
+          "health": 3,
+          "dumb_stupid": 3,
+          "make_dumb_stupid": 0,
+          "broader": 5
+        },
+        "2015": {
+          "total": 898,
+          "thinking": 0,
+          "health": 7,
+          "dumb_stupid": 2,
+          "make_dumb_stupid": 0,
+          "broader": 7
+        },
+        "2016": {
+          "total": 725,
+          "thinking": 0,
+          "health": 3,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 4
+        },
+        "2017": {
+          "total": 654,
+          "thinking": 0,
+          "health": 7,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 6
+        },
+        "2018": {
+          "total": 636,
+          "thinking": 0,
+          "health": 7,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 7
+        },
+        "2019": {
+          "total": 703,
+          "thinking": 2,
+          "health": 9,
+          "dumb_stupid": 2,
+          "make_dumb_stupid": 0,
+          "broader": 11
+        },
+        "2020": {
+          "total": 583,
+          "thinking": 1,
+          "health": 2,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 5
+        },
+        "2021": {
+          "total": 743,
+          "thinking": 1,
+          "health": 6,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 8
+        },
+        "2022": {
+          "total": 746,
+          "thinking": 1,
+          "health": 7,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 4
+        },
+        "2023": {
+          "total": 677,
+          "thinking": 1,
+          "health": 10,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 6
+        },
+        "2024": {
+          "total": 962,
+          "thinking": 5,
+          "health": 12,
+          "dumb_stupid": 2,
+          "make_dumb_stupid": 0,
+          "broader": 18
+        },
+        "2025": {
+          "total": 903,
+          "thinking": 4,
+          "health": 8,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 12
+        }
+      },
+      "matched_phrases": {
+        "thinking": {
+          "attention spans": 3,
+          "brain rot": 5,
+          "rotting our brains": 1,
+          "critical thinking": 1,
+          "attention span": 3,
+          "brain-rotting": 1,
+          "ability to think": 1
+        },
+        "health": {
+          "mental health": 47,
+          "eating disorder": 5,
+          "self-harm": 17,
+          "eating disorders": 5,
+          "body image": 8,
+          "self-esteem": 1
+        },
+        "dumb_stupid": {
+          "stupid": 11,
+          "dumb": 2,
+          "stupidity": 1
+        },
+        "make_dumb_stupid": {},
+        "broader": {
+          "focus": 15,
+          "stupid": 11,
+          "attention spans": 3,
+          "brain": 9,
+          "brain rot": 5,
+          "attention": 15,
+          "thinking": 9,
+          "rotting our brains": 1,
+          "distracted": 5,
+          "critical thinking": 1,
+          "dumb": 2,
+          "distraction": 9,
+          "attention span": 3,
+          "concentration": 2,
+          "brain-rotting": 1,
+          "memory": 4,
+          "ability to think": 1,
+          "stupidity": 1,
+          "brains": 4
+        }
+      },
+      "name_in_title": {
+        "total": 1531,
+        "thinking": 2,
+        "health": 18,
+        "dumb_stupid": 4,
+        "make_dumb_stupid": 0,
+        "broader": 15
+      }
+    },
+    "Instagram": {
+      "tag": "https://www.theguardian.com/technology/instagram",
+      "first_page": 10,
+      "last_page": 117,
+      "pages": 108,
+      "earliest": "2010-12-29",
+      "latest": "2025-12-31",
+      "date_source": {
+        "timestamp": 2031,
+        "url": 122
+      },
+      "counts": {
+        "2010-2022": {
+          "total": 1693,
+          "thinking": 2,
+          "health": 21,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 8
+        },
+        "2023-2025": {
+          "total": 460,
+          "thinking": 0,
+          "health": 6,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2010-2025": {
+          "total": 2153,
+          "thinking": 2,
+          "health": 27,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 8
+        }
+      },
+      "by_year": {
+        "2010": {
+          "total": 1,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2011": {
+          "total": 2,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2012": {
+          "total": 47,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2013": {
+          "total": 86,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2014": {
+          "total": 152,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2015": {
+          "total": 192,
+          "thinking": 0,
+          "health": 1,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2016": {
+          "total": 161,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2017": {
+          "total": 152,
+          "thinking": 0,
+          "health": 2,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2018": {
+          "total": 162,
+          "thinking": 0,
+          "health": 1,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2019": {
+          "total": 216,
+          "thinking": 0,
+          "health": 8,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 3
+        },
+        "2020": {
+          "total": 183,
+          "thinking": 0,
+          "health": 2,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2021": {
+          "total": 189,
+          "thinking": 1,
+          "health": 6,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2022": {
+          "total": 150,
+          "thinking": 1,
+          "health": 1,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2023": {
+          "total": 145,
+          "thinking": 0,
+          "health": 2,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2024": {
+          "total": 176,
+          "thinking": 0,
+          "health": 4,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2025": {
+          "total": 139,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        }
+      },
+      "matched_phrases": {
+        "thinking": {
+          "brain-rotting": 1,
+          "ability to think": 1
+        },
+        "health": {
+          "self-harm": 10,
+          "eating disorders": 5,
+          "eating disorder": 2,
+          "mental health": 6,
+          "body image": 3,
+          "self-esteem": 1
+        },
+        "dumb_stupid": {},
+        "make_dumb_stupid": {},
+        "broader": {
+          "brain-rotting": 1,
+          "ability to think": 1,
+          "thinking": 1,
+          "distracted": 1,
+          "brains": 1,
+          "memory": 1,
+          "focus": 2
+        }
+      },
+      "name_in_title": {
+        "total": 691,
+        "thinking": 1,
+        "health": 17,
+        "dumb_stupid": 0,
+        "make_dumb_stupid": 0,
+        "broader": 2
+      }
+    },
+    "AI": {
+      "tag": "https://www.theguardian.com/technology/artificialintelligenceai",
+      "first_page": 117,
+      "last_page": 331,
+      "pages": 215,
+      "earliest": "2010-01-12",
+      "latest": "2025-12-31",
+      "date_source": {
+        "timestamp": 4023,
+        "url": 272
+      },
+      "counts": {
+        "2010-2022": {
+          "total": 1388,
+          "thinking": 2,
+          "health": 4,
+          "dumb_stupid": 2,
+          "make_dumb_stupid": 1,
+          "broader": 33
+        },
+        "2023-2025": {
+          "total": 2907,
+          "thinking": 5,
+          "health": 7,
+          "dumb_stupid": 8,
+          "make_dumb_stupid": 2,
+          "broader": 31
+        },
+        "2010-2025": {
+          "total": 4295,
+          "thinking": 7,
+          "health": 11,
+          "dumb_stupid": 10,
+          "make_dumb_stupid": 3,
+          "broader": 64
+        }
+      },
+      "by_year": {
+        "2010": {
+          "total": 11,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2011": {
+          "total": 12,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2012": {
+          "total": 17,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 3
+        },
+        "2013": {
+          "total": 13,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2014": {
+          "total": 70,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 0
+        },
+        "2015": {
+          "total": 109,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2016": {
+          "total": 222,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 3
+        },
+        "2017": {
+          "total": 208,
+          "thinking": 1,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 9
+        },
+        "2018": {
+          "total": 223,
+          "thinking": 0,
+          "health": 3,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 5
+        },
+        "2019": {
+          "total": 157,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2020": {
+          "total": 99,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 5
+        },
+        "2021": {
+          "total": 117,
+          "thinking": 1,
+          "health": 1,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 1,
+          "broader": 3
+        },
+        "2022": {
+          "total": 130,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 0,
+          "make_dumb_stupid": 0,
+          "broader": 1
+        },
+        "2023": {
+          "total": 841,
+          "thinking": 1,
+          "health": 2,
+          "dumb_stupid": 4,
+          "make_dumb_stupid": 1,
+          "broader": 11
+        },
+        "2024": {
+          "total": 818,
+          "thinking": 0,
+          "health": 0,
+          "dumb_stupid": 1,
+          "make_dumb_stupid": 0,
+          "broader": 6
+        },
+        "2025": {
+          "total": 1248,
+          "thinking": 4,
+          "health": 5,
+          "dumb_stupid": 3,
+          "make_dumb_stupid": 1,
+          "broader": 14
+        }
+      },
+      "matched_phrases": {
+        "thinking": {
+          "making us stupid": 1,
+          "critical thinking": 3,
+          "brain rot": 1,
+          "make us stupid": 1,
+          "stupider": 1
+        },
+        "health": {
+          "mental health": 10,
+          "eating disorder": 1
+        },
+        "dumb_stupid": {
+          "stupid": 4,
+          "stupidity": 5,
+          "stupider": 1
+        },
+        "make_dumb_stupid": {
+          "making us stupid": 1,
+          "make us stupid": 1,
+          "making me stupider": 1
+        },
+        "broader": {
+          "making us stupid": 1,
+          "thinking": 17,
+          "stupidity": 5,
+          "critical thinking": 3,
+          "stupid": 2,
+          "brain rot": 1,
+          "brain": 18,
+          "attention": 2,
+          "focus": 7,
+          "distraction": 3,
+          "distracted": 1,
+          "brains": 3,
+          "make us stupid": 1,
+          "stupider": 1
+        }
+      },
+      "name_in_title": {
+        "total": 2232,
+        "thinking": 3,
+        "health": 6,
+        "dumb_stupid": 6,
+        "make_dumb_stupid": 2,
+        "broader": 26
+      }
+    }
+  },
+  "intersections": {
+    "Social media, Instagram": 1019,
+    "Social media, AI": 158,
+    "Instagram, AI": 37,
+    "Social media, Instagram, AI": 15
+  },
+  "terms": {
+    "thinking": "dumber|stupider|(?:make|makes|made|making) \\w+ (?:dumb|stupid)|dumbing down|brain[- ]?rot(?:ting)?|rotting \\w+ brains?|critical thinking|attention spans?|ability to think",
+    "health": "mental health|body image|self[- ]harm(?:ing)?|eating disorders?|self[- ]esteem",
+    "dumb_stupid": "dumb(?:er|s|ing)?|stupid(?:er|ity)?",
+    "make_dumb_stupid": "(?:make|makes|made|making) \\w+ (?:dumb|stupid)(?:er)?",
+    "broader": "dumber|stupider|(?:make|makes|made|making) \\w+ (?:dumb|stupid)|dumbing down|brain[- ]?rot(?:ting)?|rotting \\w+ brains?|critical thinking|attention spans?|ability to think|dumb(?:er|s|ing)?|stupid(?:er|ity)?|attention|focus|concentration|distraction|distracted|brains?|memory|thinking"
+  }
+}
